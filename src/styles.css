@@ -328,3 +328,116 @@ table.t tr:hover td { background: #17120d; }
 .stat-ex { color: var(--c-mod); font-size: 12.5px; }
 .slot-note { margin-top: 8px; font-family: var(--sans); font-size: 12.5px; color: var(--dim); }
 .when-h { margin: 14px 0 8px; }
+
+/* gems you have: click to tick, then they turn green */
+.gemref.track { cursor: pointer; border-radius: 4px; padding: 1px 4px 1px 1px; margin: -1px -4px -1px -1px; }
+.gemref.track:hover { background: rgba(255,255,255,.05); }
+.gemref.have .gem-name { color: #8fe08f; border-bottom-color: rgba(143,224,143,.4); }
+.gemref.have .gem-ico { box-shadow: 0 0 0 1px #8fe08f, 0 0 8px rgba(143,224,143,.45); }
+.have-tick { color: #8fe08f; font-weight: 700; font-family: var(--sans); font-size: 13px; }
+.gem-ico.none { display: inline-flex; align-items: center; justify-content: center; color: #6b6255; font-size: 13px; background: radial-gradient(#2a221a, #0d0a07); }
+
+/* ascendancy colours on build cards */
+.asc-badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .03em; color: var(--asc); background: color-mix(in srgb, var(--asc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--asc) 55%, transparent); padding: 2px 9px; border-radius: 999px; }
+.build-card { text-align: left; cursor: pointer; color: inherit; font-family: inherit; border-left: 4px solid var(--asc) !important; }
+.build-card.sel { border-color: var(--asc); background: linear-gradient(135deg, color-mix(in srgb, var(--asc) 16%, #15100b), #15100b 70%); box-shadow: 0 0 0 1px var(--asc), 0 0 18px color-mix(in srgb, var(--asc) 25%, transparent); }
+.build-card:not(.sel) { opacity: .82; }
+.build-card:hover { opacity: 1; }
+
+/* passive plan */
+.passive-list { display: flex; flex-direction: column; gap: 6px; }
+.passive { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; padding: 8px 10px; background: #100c09; border: 1px solid var(--line); border-radius: 5px; }
+.passive .p-name { color: #ece3cf; font-weight: 600; }
+.passive.ok { border-color: #3d6b3d; background: linear-gradient(90deg, rgba(110,200,110,.10), #100c09 60%); }
+.passive.ok .p-name { color: #8fe08f; }
+.p-ico { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #5a4a30; background: #0b0907; object-fit: cover; }
+.p-ico.notable { border-color: #b8913d; box-shadow: 0 0 0 1px #3a2c14; }
+.p-ico.keystone { border-radius: 8px; border-color: #d8b25a; width: 44px; height: 44px; }
+.p-ico.ascendancy { border-color: #8f6fc8; }
+.p-ico.none { display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 16px; }
+.passive.ok .p-ico { border-color: #6fc86f; }
+.p-stats { margin: 4px 0 3px; padding: 4px 8px; border-left: 2px solid #4a5a8a; background: rgba(120,140,220,.06); color: #b8c4f0; font-family: var(--sans); font-size: 12.5px; line-height: 1.45; }
+.p-why { font-family: var(--sans); font-size: 12.5px; color: var(--dim); }
+
+/* each tab has its own colour: menu highlight, banner, and heading underline */
+.nav button .ico { filter: grayscale(.6) brightness(.85); }
+.nav button.active { color: #fff; border-color: color-mix(in srgb, var(--tab) 60%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--tab) 28%, #17120c), #17120c); box-shadow: inset 3px 0 0 var(--tab); }
+.nav button.active .ico, .nav button:hover .ico { filter: none; }
+.main { border-top: 3px solid var(--tab); background: linear-gradient(180deg, color-mix(in srgb, var(--tab) 9%, transparent), transparent 260px) no-repeat; }
+.tab-banner { display: flex; align-items: baseline; gap: 10px; margin: -6px 0 14px; padding-bottom: 8px; border-bottom: 1px solid color-mix(in srgb, var(--tab) 35%, transparent); }
+.tab-banner .tb-ico { font-size: 22px; align-self: center; }
+.tab-banner .tb-name { font-variant: small-caps; font-size: 15px; letter-spacing: .08em; color: var(--tab); font-weight: 600; }
+.tab-banner .tb-about { font-family: var(--sans); font-size: 12.5px; color: var(--dim); }
+.main h1 { color: color-mix(in srgb, var(--tab) 45%, #f0e2c0); }
+.main h2::after { background: linear-gradient(90deg, color-mix(in srgb, var(--tab) 60%, transparent), transparent) !important; }
+
+/* campaign: permanent bonus cards */
+.bonus-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.bonus-summary .bs { font-family: var(--sans); font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid; }
+.bs.done { color: #8fe08f; border-color: #3d6b3d; background: rgba(110,200,110,.10); }
+.bs.visited { color: #e8c060; border-color: #6b5524; background: rgba(224,176,80,.08); }
+.bs.todo { color: var(--dim); border-color: var(--line-2); }
+.bonus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 10px; }
+.bonus-card { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 10px; background: #120e0a; border: 1px solid var(--line); border-radius: 6px; }
+.bonus-card.visited { border-color: #6b5524; }
+.bonus-card.done { border-color: #3d6b3d; background: linear-gradient(135deg, rgba(110,200,110,.12), #0f0c09 55%); }
+.bonus-card.done .reward { color: #8fe08f; }
+.bonus-card.done .bonus-pic { filter: grayscale(.5) brightness(.7); }
+.bonus-pic { width: 88px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line-2); cursor: zoom-in; }
+.bonus-pic.none { display: flex; align-items: center; justify-content: center; font-size: 26px; background: #0b0907; cursor: default; }
+.bonus-card .reward { font-size: 14px; font-weight: 600; color: var(--gold-hi); }
+.bonus-card .reward::before { content: none; }
+.done-btn { flex: none; font-family: var(--sans); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 4px; cursor: pointer; border: 1px solid var(--line-2); background: #1b150f; color: var(--text); }
+.done-btn.visited { border-color: #8a6a2a; color: #e8c060; }
+.done-btn.done { border-color: #3d6b3d; background: #1d3a1d; color: #a8f0a8; }
+.needs { font-family: var(--sans); font-size: 12.5px; color: #e8c060; margin: 2px 0 4px; }
+.pic-tip { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.pic-tip img { width: 340px; max-width: 60vw; border-radius: 4px; }
+
+/* gem window (Skill Gems tab), modeled on the in-game uncut gem window */
+.gw-kinds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 12px; }
+.gw-kinds button { display: inline-flex; align-items: center; gap: 7px; font-family: inherit; font-variant: small-caps; font-size: 15px; letter-spacing: .04em; padding: 7px 14px; color: var(--dim); background: #14100c; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.gw-kinds button.active { color: #eafffb; border-color: #3fc2b8; background: linear-gradient(#123230, #0c1817); box-shadow: 0 0 10px rgba(63,194,184,.25); }
+.gw-search { flex: 1; min-width: 200px; }
+.gw { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: start; }
+.gw.has-sel { grid-template-columns: 170px 1fr 330px; }
+.gw-cats { display: flex; flex-direction: column; gap: 3px; position: sticky; top: 0; }
+.gw-cats button { display: flex; align-items: center; gap: 8px; padding: 5px 8px; font-family: var(--sans); font-size: 13px; color: var(--dim); background: transparent; border: 1px solid transparent; border-radius: 4px; cursor: pointer; text-align: left; }
+.gw-cats button:hover { color: var(--text); background: #18130e; }
+.gw-cats button.active { color: #eafffb; border-color: #2c6a65; background: linear-gradient(90deg, #12302d, #0e0b08); }
+.gw-cats img { width: 28px; height: 28px; object-fit: contain; }
+.gw-emoji { width: 28px; text-align: center; font-size: 17px; }
+.gw-star { margin-left: auto; color: var(--gold); }
+.gw-tier { margin-bottom: 14px; }
+.gw-tier-h { display: flex; align-items: baseline; gap: 8px; font-variant: small-caps; color: #6fd8cf; font-size: 16px; border-bottom: 1px solid #1f3d3a; padding-bottom: 3px; margin-bottom: 8px; }
+.gw-tier-h span { font-family: var(--sans); font-variant: normal; font-size: 12px; color: var(--dim); }
+.gw-tier-h .gw-lock { margin-left: auto; color: #c79a4a; }
+.gw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.gw-gem { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 4px 6px; background: #0f0c09; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; color: var(--text); font-family: var(--sans); width: 100%; }
+.gw-gem:hover { border-color: #3fc2b8; background: #101816; }
+.gw-gem.sel { border-color: #6fe8de; box-shadow: 0 0 0 1px #6fe8de, 0 0 12px rgba(63,194,184,.35); }
+.gw-gem .gw-ico { width: 52px; height: 52px; }
+.gw-gem .gw-name { font-size: 11.5px; line-height: 1.2; text-align: center; color: #ddd3bf; }
+.gw-gem.locked { opacity: .45; }
+.gw-gem.build { border-color: #8a7444; background: linear-gradient(#1d170e, #0f0c09); }
+.gw-gem.build .gw-name { color: var(--gold-hi); }
+.gw-gem.have { border-color: #3d6b3d; }
+.gw-gem.have .gw-name { color: #8fe08f; }
+.gw-detail { position: sticky; top: 0; }
+.gw-key { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.gw-key .k { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid; margin-right: 5px; vertical-align: -1px; }
+.gw-key .k.build { border-color: #8a7444; background: #1d170e; } .gw-key .k.have { border-color: #3d6b3d; background: #1d3a1d; } .gw-key .k.locked { border-color: var(--line); opacity: .45; }
+@media (max-width: 1100px) {
+  .gw.has-sel { grid-template-columns: 170px 1fr; }
+  .gw.has-sel .gw-detail { grid-column: 1 / -1; grid-row: 1; position: static; max-width: 460px; }
+}
+
+/* full loadout on Right Now: what's new at this step, what to remove */
+.setup { position: relative; }
+.setup.new { border-color: #8a7444; box-shadow: 0 0 0 1px rgba(200,169,106,.25); }
+.setup.changed { border-color: #4a5a8a; }
+.setup-tag { position: absolute; top: 6px; right: 8px; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; padding: 1px 6px; border-radius: 3px; }
+.setup-tag.new { color: #1a1208; background: var(--gold); }
+.setup-tag.changed { color: #dfe6ff; background: #3a4a7a; }
+.drop-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--sans); font-size: 12.5px; color: #e0a080; margin: 4px 0 8px; padding: 5px 9px; border: 1px dashed #6a4030; border-radius: 4px; background: rgba(200,100,60,.06); }
+.drop-line .gemref .gem-name { text-decoration: line-through; text-decoration-color: rgba(224,160,128,.6); }

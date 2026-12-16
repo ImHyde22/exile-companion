@@ -1,4 +1,4 @@
-import type { Build, ClassId, Gem, UniquePick, UniqueItem, Zone, Act } from '../lib/types';
+import type { Build, ClassId, Gem, SkillSetup, UniquePick, UniqueItem, Zone, Act } from '../lib/types';
 import { gems } from './gems';
 import { classes } from './classes';
 import { shadowBuilds } from './builds/shadow';
@@ -40,6 +40,34 @@ export function currentStep(b: Build, level: number) {
   const past = b.leveling.filter((s) => s.level <= level);
   return past[past.length - 1] ?? b.leveling[0];
 }
+/** Everything you should have on your skill bar at this level: each step adds or changes skills,
+ *  and earlier ones carry over until a step drops them. `added` / `changed` are what the current step did. */
+export function loadout(b: Build, level: number) {
+  const cur = currentStep(b, level);
+  const bar = new Map<string, SkillSetup>();
+  let before = new Map<string, SkillSetup>();
+  for (const st of b.leveling) {
+    if (st.level > cur.level) break;
+    if (st === cur) before = new Map(bar);
+    for (const d of st.drop ?? []) bar.delete(d);
+    for (const su of st.setups) {
+      const old = bar.get(su.skill);
+      // A step that only names the skill keeps its earlier supports.
+      bar.set(su.skill, old && !su.supports.length ? { ...su, supports: old.supports, note: su.note ?? old.note } : su);
+    }
+  }
+  const added = new Set<string>(), changed = new Set<string>();
+  for (const [k, su] of bar) {
+    const was = before.get(k);
+    if (!was) added.add(k);
+    else if (was.supports.join() !== su.supports.join()) changed.add(k);
+  }
+  const dropped = (cur.drop ?? []).filter((d) => before.has(d));
+  // New and changed skills first, then the rest in the order you got them.
+  const setups = [...bar.values()].sort((a, c) => +(added.has(c.skill) || changed.has(c.skill)) - +(added.has(a.skill) || changed.has(a.skill)));
+  return { step: cur, setups, added, changed, dropped };
+}
+
 export function nextStep(b: Build, level: number) {
   return b.leveling.find((s) => s.level > level);
 }

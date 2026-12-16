@@ -2,6 +2,9 @@
 // plus hand-written companion tips for the ones Shadow and Monk players actually use.
 import type { ClassId, Gem } from '../lib/types';
 import raw from './generated/gems.json';
+import pictures from './generated/pictures.json';
+
+const PICS = pictures as Record<string, string>;
 
 type RawGem = Omit<Gem, 'classes' | 'tip'> & { groups: string[] };
 
@@ -85,6 +88,7 @@ const GRANTED: RawGem[] = [
   { name: 'Dart Traps', icon: 'icons/slots/trap.webp', kind: 'skill', color: 'dex', tags: ['Attack', 'Trap', 'Hazard', 'Projectile', 'Poison'], level: 1, groups: ['Dagger & Trap'], description: 'Granted by the Infiltrator node Target: The Lord\'s Labyrinth. Trigger Dart Traps when one of your Hazards detonates; the darts Poison and Maim and extract Impales.', stats: ['Cannot be socketed with Jeweller\'s Orbs (ascendancy skill): gains links at levels 35 / 65 / 90'] },
   { name: 'Hollow Focus', icon: 'icons/slots/quarterstaff.webp', kind: 'spirit', color: 'dex', tags: ['Buff', 'Persistent', 'Area'], level: 1, groups: ['Quarterstaff'], description: 'Granted by the Martial Artist node Hollow Focus Technique. While active, ethereal bells periodically appear near you (up to 3). Your Hits destroy a bell in a shockwave that Heavy Stuns Primed enemies. Bells are always Critically Hit and can be Culled.' },
   { name: 'Into the Breach', kind: 'spirit', color: 'int', tags: ['Persistent', 'Remnant', 'Chaos'], level: 1, groups: ['Quarterstaff'], description: 'Granted by the Acolyte of Chayula node Waking Dream. Creates a Breach around you that spawns Flames of Chayula: red leeches Life, blue leeches Mana, purple grants damage as extra Chaos.' },
+  { name: 'Herald of Chayula', kind: 'spirit', color: 'int', tags: ['Buff', 'Persistent', 'Herald', 'Chaos'], level: 1, groups: ['Quarterstaff'], description: 'Granted by the Acolyte of Chayula node Herald of the Dreamer. While active, your Hits inflict Decay; enemies that die while Decaying explode for Chaos damage, which can chain through a whole pack.' },
   { name: 'Archon of Chayula', kind: 'skill', color: 'int', tags: ['Buff', 'Chaos', 'Sustained'], level: 1, groups: ['Quarterstaff'], description: 'Granted by the Acolyte of Chayula node Archon of Chayula. Build Glory by dealing Chaos damage; at 100 Glory become his Archon: 20% more Physical and Chaos damage, Wither on hit and chaos tornadoes.' },
   { name: 'Scapegoat', kind: 'skill', color: 'dex', tags: ['Buff', 'Shade'], level: 1, groups: ['Dagger & Trap'], description: 'Granted by the Infiltrator node Perfect Crime. Creates a Shade near you when hit; 20% of hit damage is taken from your nearest Shade first.' },
   { name: 'Into the Shadows', kind: 'skill', color: 'dex', tags: ['Buff', 'Stealth', 'Shade'], level: 1, groups: ['Dagger & Trap'], description: 'Granted by the Assassin node Into the Shadows. When you are hit, enter Stealth and leave a Shade behind.' },
@@ -95,7 +99,7 @@ const CLASS_GROUPS: Record<ClassId, string[]> = { shadow: ['Dagger & Trap'], mon
 /** Gems from other weapon groups that these builds use anyway. */
 const ALSO: Record<ClassId, string[]> = {
   shadow: ['Herald of Ice', 'Frost Bomb', 'Freezing Mark', 'Elemental Weakness', 'Thunderstorm', 'Ghost Dance', 'Wind Dancer', 'Despair', 'Plague Bearer', 'Herald of Plague', 'Gas Arrow', 'Sandblast'],
-  monk: ['Frost Bomb', 'Freezing Mark', 'Elemental Weakness', 'Ghost Dance', 'Devour', 'Wing Blast', 'Rend', 'Entangle', 'Pounce', 'Poisonburst Arrow', 'Vine Arrow', 'Toxic Growth', 'Gas Arrow', 'Plague Bearer', 'Herald of Plague', 'Charge Regulation'],
+  monk: ['Shroud', 'Blade of Night', 'Shadow Assault', 'Ethereal Knives', 'Eclipse', 'Viper Strike', 'Despair', 'Withering Presence', 'Wind Dancer', 'Frost Bomb', 'Freezing Mark', 'Elemental Weakness', 'Ghost Dance', 'Devour', 'Wing Blast', 'Rend', 'Entangle', 'Pounce', 'Poisonburst Arrow', 'Vine Arrow', 'Toxic Growth', 'Gas Arrow', 'Plague Bearer', 'Herald of Plague', 'Charge Regulation'],
 };
 
 export const gems: Gem[] = [...(raw as RawGem[]), ...GRANTED]
@@ -104,5 +108,7 @@ export const gems: Gem[] = [...(raw as RawGem[]), ...GRANTED]
     const classes = (Object.keys(CLASS_GROUPS) as ClassId[]).filter(
       (c) => g.groups?.some((x) => CLASS_GROUPS[c].includes(x)) || ALSO[c].includes(g.name),
     );
-    return { ...g, classes, tip: TIPS[g.name] };
+    // Ascendancy-granted skills have no gem art in the game files; use the wiki's skill icon when there is one.
+    const icon = PICS[`skills:${g.name}`] ?? g.icon;
+    return { ...g, icon, classes, tip: TIPS[g.name] };
   });

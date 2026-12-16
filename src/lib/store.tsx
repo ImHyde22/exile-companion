@@ -33,9 +33,13 @@ export interface State {
   toast: { t: number; title: string; lines: string[] } | null;
   clickThrough: boolean;
   search: string;
+  /** Passive nodes allocated, per character, read from the log ("Successfully allocated passive skill"). */
+  passives: Record<string, string[]>;
+  /** Gems you've ticked as "I have this", per character. The game log doesn't record gems, so this is manual. */
+  owned: Record<string, string[]>;
 }
 
-const persisted = ['classId', 'buildId', 'manualLevel', 'me', 'checked', 'tab'] as const;
+const persisted = ['classId', 'buildId', 'manualLevel', 'me', 'checked', 'tab', 'passives', 'owned'] as const;
 const LS_KEY = 'exile-companion:v1';
 
 function initial(): State {
@@ -59,6 +63,8 @@ function initial(): State {
     toast: null,
     clickThrough: false,
     search: '',
+    passives: {},
+    owned: {},
   };
   try {
     const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
@@ -74,7 +80,11 @@ export type Action =
   | { type: 'check'; id: string; on: boolean }
   | { type: 'toast'; title: string; lines: string[] }
   | { type: 'dismissToast' }
-  | { type: 'guessMe'; name: string };
+  | { type: 'guessMe'; name: string }
+  | { type: 'own'; gem: string; on: boolean };
+
+/** Key for per-character data: your character's name from the log, or "default" until we know it. */
+export const charKey = (s: State) => s.me || 'default';
 
 function pushFeed(s: State, text: string, kind: string): State['feed'] {
   return [{ t: Date.now(), text, kind }, ...s.feed].slice(0, 60);
@@ -90,6 +100,12 @@ function reducer(s: State, a: Action): State {
       return { ...s, toast: { t: Date.now(), title: a.title, lines: a.lines } };
     case 'dismissToast':
       return { ...s, toast: null };
+    case 'own': {
+      const k = charKey(s);
+      const cur = new Set(s.owned[k] ?? []);
+      if (a.on) cur.add(a.gem); else cur.delete(a.gem);
+      return { ...s, owned: { ...s.owned, [k]: [...cur] } };
+    }
     case 'guessMe':
       return s.me ? s : { ...s, me: a.name };
     case 'item': {
@@ -118,6 +134,12 @@ function reducer(s: State, a: Action): State {
         case 'entered':
           // [SCENE] Set Source also fires for the world map and panels, so only use it when the area id is unknown.
           return areaInfo(s.areaId) || s.zone === e.zone ? s : { ...s, zone: e.zone };
+        case 'passive': {
+          const k = charKey(s);
+          const cur = new Set(s.passives[k] ?? []);
+          if (e.on) cur.add(e.name); else cur.delete(e.name);
+          return { ...s, passives: { ...s.passives, [k]: [...cur] }, feed: a.live && e.on ? pushFeed(s, `Passive taken: ${e.name}`, 'level') : s.feed };
+        }
         case 'points':
           return a.live ? { ...s, feed: pushFeed(s, `+${e.amount} ${e.kind} skill point${e.amount === 1 ? '' : 's'}`, 'level') } : s;
         case 'level': {
@@ -159,7 +181,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const out: any = {};
     for (const k of persisted) out[k] = s[k];
     localStorage.setItem(LS_KEY, JSON.stringify(out));
-  }, [s.classId, s.buildId, s.manualLevel, s.me, s.checked, s.tab]);
+  }, [s.classId, s.buildId, s.manualLevel, s.me, s.checked, s.tab, s.passives, s.owned]);
 
   useEffect(() => {
     const offs = [
@@ -196,4 +218,11 @@ export function isTown(areaId: string) { return !!areaInfo(areaId)?.t || /town|h
 export function useLevel() {
   const { s } = useStore();
   return s.characters[s.me]?.level ?? s.manualLevel;
+}
+
+/** Gems ticked as owned and passives taken (from the log) for the current character. */
+export function useMine() {
+  const { s } = useStore();
+  const k = charKey(s);
+  return { owned: new Set(s.owned[k] ?? []), passives: new Set((s.passives[k] ?? []).map((n) => n.toLowerCase())) };
 }

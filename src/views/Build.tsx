@@ -1,7 +1,13 @@
 import { useState } from 'react';
-import { useLevel, useStore } from '../lib/store';
+import { useLevel, useMine, useStore } from '../lib/store';
+import type { Build } from '../lib/types';
+import passiveData from '../data/generated/passives.json';
+
+const PASSIVES = passiveData as Record<string, { stats: string[]; icon?: string; kind: string }>;
+import { AscBadge, ascColor } from '../components/Asc';
 import { activeBuild, buildsFor, classes } from '../data';
 import { GemLegend, Setup, Stars } from '../components/Setup';
+import { GemName } from '../components/Tooltip';
 import { bridge } from '../lib/bridge';
 
 type Sub = 'overview' | 'leveling' | 'endgame' | 'tree' | 'ascendancy';
@@ -26,12 +32,12 @@ export function BuildView() {
         {list.map((b) => (
           <button
             key={b.id}
-            className="panel"
+            className={`panel build-card ${b.id === build.id ? 'sel' : ''}`}
             onClick={() => pick(b.id)}
-            style={{ textAlign: 'left', cursor: 'pointer', color: 'inherit', fontFamily: 'inherit', borderColor: b.id === build.id ? 'var(--gold)' : undefined, background: b.id === build.id ? 'linear-gradient(#2a2015,#15100b)' : undefined }}
+            style={{ ['--asc' as any]: ascColor(b.ascendancy) }}
           >
-            <div className="row between"><h3>{b.name}</h3>{b.id === build.id && <span className="chip gold">selected</span>}</div>
-            <div className="small dim">{b.ascendancy}</div>
+            <AscBadge name={b.ascendancy} />
+            <div className="row between" style={{ marginTop: 6 }}><h3>{b.name}</h3>{b.id === build.id && <span className="chip gold">selected</span>}</div>
             <p className="small" style={{ margin: '6px 0' }}>{b.tagline}</p>
             <div className="row small sans"><span>Difficulty <Stars n={b.difficulty} /></span><span className="chip">{b.budget}</span></div>
           </button>
@@ -88,8 +94,8 @@ export function BuildView() {
 
       {sub === 'leveling' && (
         <div>
-          <p className="dim small sans">Your level is {level}. The green marker on the left is where you are now; gold markers are steps you've passed.</p>
-          <GemLegend />
+          <p className="dim small sans">Your level is {level}. The green marker on the left is where you are now; gold markers are steps you've passed. Each step shows what to add or change: skills from earlier steps stay unless it says to remove them. Right Now shows the full set.</p>
+          <GemLegend track />
           <div className="timeline" style={{ marginTop: 10 }}>
             {build.leveling.map((st, i) => {
               const nextLv = build.leveling[i + 1]?.level ?? 999;
@@ -98,7 +104,8 @@ export function BuildView() {
                 <div key={i} className={`tl-step ${state}`}>
                   <div className="lv">LEVEL {st.level}{state === 'now' ? ' · YOU ARE HERE' : ''}</div>
                   <h3>{st.title}</h3>
-                  <div className="grid g2">{st.setups.map((su, j) => <Setup key={j} setup={su} />)}</div>
+                  {st.drop?.length ? <div className="drop-line">✂ Remove: {st.drop.map((x) => <GemName key={x} name={x} size="sm" />)}</div> : null}
+                  <div className="grid g2">{st.setups.map((su, j) => <Setup key={j} setup={su} track />)}</div>
                   {st.notes?.length ? <ul className="bul small">{st.notes.map((n, j) => <li key={j}>{n}</li>)}</ul> : null}
                 </div>
               );
@@ -111,26 +118,14 @@ export function BuildView() {
         <div>
           <p className="dim small sans">The finished setup for maps. Get here gradually: the leveling tab shows the path.</p>
           <GemLegend />
-          <div className="grid g2" style={{ marginTop: 8 }}>{build.endgame.map((su, i) => <Setup key={i} setup={su} />)}</div>
+          <div className="grid g2" style={{ marginTop: 8 }}>{build.endgame.map((su, i) => <Setup key={i} setup={su} track />)}</div>
         </div>
       )}
 
       {sub === 'tree' && (
         <div>
           <p className="dim small sans">Take these in order. Travel points between them are fine; don't take random small nodes for damage you won't use.</p>
-          <table className="t" style={{ marginTop: 8 }}>
-            <thead><tr><th>#</th><th>Node</th><th>Type</th><th>Why</th></tr></thead>
-            <tbody>
-              {build.passives.map((p, i) => (
-                <tr key={i}>
-                  <td className="faint">{i + 1}</td>
-                  <td className="hl">{p.name}{p.when && <div className="faint small sans">{p.when}</div>}</td>
-                  <td><span className={`chip ${p.kind === 'keystone' ? 'gold' : ''}`}>{p.kind}</span></td>
-                  <td className="small">{p.why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <PassiveList build={build} />
         </div>
       )}
 
@@ -167,6 +162,42 @@ export function BuildView() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** The build's passive plan. Nodes you've allocated (read from the game log) turn green.
+ *  Entries like 'Search the tree: "Shade"' can't be matched to one node, so they show the search hint instead.
+ *  Icon and effect text come from the wiki (or poe2db for 1.0 nodes the wiki lacks). */
+export function PassiveList({ build, compact = false }: { build: Build; compact?: boolean }) {
+  const { passives } = useMine();
+  const info = (name: string) => PASSIVES[name] ?? PASSIVES[name.replace(/\s*\(.*\)$/, '')];
+  const taken = (name: string) => passives.has(name.toLowerCase()) || passives.has(name.replace(/\s*\(.*\)$/, '').toLowerCase());
+  const rows = build.passives.map((p) => ({ p, ok: taken(p.name), search: /^Search the tree/i.test(p.name) }));
+  const shown = compact ? rows.filter((r) => !r.ok).slice(0, 6) : rows;
+  const done = rows.filter((r) => r.ok).length;
+  return (
+    <div>
+      {passives.size > 0 && <div className="small sans good-t" style={{ marginBottom: 6 }}>✓ {done} of the build's key nodes taken · {passives.size} passives allocated in total (from the log)</div>}
+      <div className="passive-list">
+        {shown.map(({ p, ok, search }, i) => (
+          <div key={i} className={`passive ${ok ? 'ok' : ''} ${p.kind}`}>
+            {info?.(p.name)?.icon
+              ? <img className={`p-ico ${p.kind}`} src={info(p.name)!.icon} alt="" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
+              : <span className={`p-ico none ${p.kind}`}>{search ? '🔍' : p.kind === 'keystone' ? '◆' : p.kind === 'ascendancy' ? '✦' : '●'}</span>}
+            <span>
+              <span className="p-name">{ok && '✓ '}{p.name}</span>
+              <span className={`chip ${p.kind === 'keystone' ? 'gold' : ''}`} style={{ marginLeft: 8 }}>{p.kind}</span>
+              {p.when && <span className="faint small sans"> · {p.when}</span>}
+              {info(p.name)?.stats.length ? (
+                <div className="p-stats">{info(p.name)!.stats.map((x) => <div key={x}>{x}</div>)}</div>
+              ) : null}
+              <div className="p-why">💡 {p.why}</div>
+            </span>
+          </div>
+        ))}
+        {compact && rows.length > shown.length && <div className="small faint sans">{rows.length - shown.length} more on the Build Guide's Passive tree tab{done ? ` (${done} already taken)` : ''}.</div>}
+      </div>
     </div>
   );
 }

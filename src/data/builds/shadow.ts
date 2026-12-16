@@ -11,7 +11,7 @@ const trapper: Build = {
   ascendancy: 'Infiltrator',
   tagline: 'Freeze everything with traps, then blow it up with Concussive Trap. Ranged, cheap, and great in a party.',
   summary:
-    'You fight from range by throwing traps. Freezing Trap freezes the pack; Concussive Trap then hits frozen enemies with a massive Icy Blast. Shrapnel Trap (free on every trap weapon) loads enemies with Impales first, so freezes and blasts land harder. Your Monk friend gets frozen, stunned targets to hit, and you stay out of melee range.',
+    'You fight from range by throwing traps. Freezing Trap freezes the pack; Concussive Trap then hits frozen enemies with a massive Icy Blast. Shrapnel Trap (free on every trap weapon) loads enemies with Impales first, so freezes and blasts land harder. Party members get frozen, stunned targets to hit, and you stay out of melee range.',
   howItWorks: [
     'Shrapnel Trap first: every hit Impales 3 times. Impales are stored damage your next hits pull out.',
     'Freezing Trap builds Freeze very fast, and extracting Impales fires extra Ice Fragments.',
@@ -47,7 +47,7 @@ const trapper: Build = {
     },
     {
       level: 6,
-      title: 'Concussive Trap becomes your main skill',
+      title: 'Concussive Trap becomes your main skill', drop: ['Viper Strike'],
       setups: [
         { skill: 'Concussive Trap', supports: ['Elemental Armament I', 'Concentrated Area'], note: 'Gem from The Rust King.' },
         { skill: 'Freezing Trap', supports: ['Ice Bite I', 'Elemental Armament I'] },
@@ -63,7 +63,7 @@ const trapper: Build = {
     },
     {
       level: 15,
-      title: 'Act 2 setup: Fire Trap joins, Elemental Armament II',
+      title: 'Act 2 setup: Fire Trap joins, Elemental Armament II', drop: ['Ethereal Knives'],
       setups: [
         { skill: 'Concussive Trap', supports: ['Elemental Armament II', 'Elemental Focus'] },
         { skill: 'Freezing Trap', supports: ['Ice Bite I', 'Elemental Armament I', 'Magnified Area II'] },
@@ -76,7 +76,7 @@ const trapper: Build = {
     },
     {
       level: 22,
-      title: 'Marks and curses for bosses + first Ascendancy',
+      title: 'Marks and curses for bosses + first Ascendancy', drop: ['Thunderstorm'],
       setups: [
         { skill: 'Freezing Mark', supports: ['Prolonged Duration I'] },
         { skill: 'Elemental Weakness', supports: ['Prolonged Duration I'] },
@@ -100,7 +100,7 @@ const trapper: Build = {
     },
     {
       level: 52,
-      title: 'Null Trap for clear (end of campaign)',
+      title: 'Null Trap for clear (end of campaign)', drop: ['Fire Trap'],
       setups: [
         { skill: 'Null Trap', supports: ['Rearm II', 'Magnified Area II', 'Chaos Attunement'], note: 'Replaces Fire Trap.' },
         { skill: 'Concussive Trap', supports: ['Elemental Armament II', 'Elemental Focus', 'Cold Attunement'] },
@@ -262,7 +262,7 @@ const dagger: Build = {
     },
     {
       level: 52,
-      title: 'Eclipse',
+      title: 'Eclipse', drop: ['Electrocution Trap'],
       setups: [{ skill: 'Eclipse', supports: ['Glorious Carnage'], note: 'All attacks count as Ambushes while Darkness lasts.' }],
       notes: ['Eclipse boss: Shroud → Ethereal Knives ×1-3 → Eclipse → loop Shadow Assault, Viper Strike every 3rd attack.'],
     },
@@ -277,11 +277,33 @@ const dagger: Build = {
     { skill: 'Jagged Edge', supports: [] },
   ],
   passives: [
-    { name: 'Attribute travel nodes', kind: 'travel', why: 'Str for Brutality, Dex/Int for gear and gems.' },
-    { name: 'Siphon', kind: 'notable', why: 'Must have: mana sustain.' },
-    { name: 'Conservative Casting', kind: 'notable', why: 'Must have: mana sustain.' },
-    { name: 'Shadow start-area notables', kind: 'notable', why: 'Strong early: crit, dagger damage, evasion. Trim them later.' },
-    { name: 'Weapon set II points', kind: 'notable', why: 'Endgame: put weapon-set points into Impale extraction for Sandblast.' },
+    { name: 'Flow Like Water', kind: 'notable', why: 'Right next to the start: attack speed.', when: 'Act 1' },
+    { name: 'Essence of the Storm', kind: 'notable', why: 'Free extra lightning damage while levelling.', when: 'Act 1' },
+    { name: 'Concussive Attack', kind: 'notable', why: 'Big attack damage boost early.', when: 'Act 1' },
+    { name: 'Mystic Stance', kind: 'notable', why: 'Faster ES recharge, harder to stun.', when: 'Act 1' },
+    { name: 'Eye for Trouble', kind: 'notable', why: 'More damage on packs that just noticed you.', when: 'Act 1' },
+    { name: 'Conservative Casting', kind: 'notable', why: 'Mana sustain: dagger skills get expensive.', when: 'Act 1' },
+    { name: 'Lasting Anguish', kind: 'notable', why: 'Extra Impale extraction.', when: 'Act 2' },
+    { name: 'Killer Instinct', kind: 'notable', why: 'Big attack damage while at full life.', when: 'Act 2' },
+    { name: 'Essence of the Mountain', kind: 'notable', why: 'Extra cold damage early; refunded in Acts 3-4.', when: 'Acts 3-4' },
+    { name: 'Life from Death', kind: 'notable', why: 'Life back on kill.', when: 'Acts 3-4' },
+    { name: 'Siphon', kind: 'notable', why: 'Must have: mana leech and mana on kill.', when: 'Acts 3-4' },
+    { name: 'Flow State', kind: 'notable', why: 'Skill speed and mana regen.', when: 'Acts 3-4' },
+    { name: 'Dizzying Sweep', kind: 'notable', why: 'Bigger area for Blade of Night.', when: 'Acts 3-4' },
+    { name: 'Tenfold Attacks', kind: 'notable', why: 'Attack speed.', when: 'Acts 3-4' },
+    { name: 'A Debt to Darkness', kind: 'notable', why: 'More Darkness to spend, longer-lived Shades.', when: 'Acts 5-6' },
+    { name: 'Dissimulation', kind: 'notable', why: '+1 Shade: another copy of your attacks.', when: 'Acts 5-6' },
+    { name: 'Deceptive Coin', kind: 'notable', why: '+1 Shade, and enemy hits roll lower.', when: 'Acts 5-6' },
+    { name: 'Torturer\'s Thrill', kind: 'notable', why: 'Impale damage; refunded at maps.', when: 'Early maps' },
+    { name: 'Vivisection', kind: 'notable', why: '+5 max Impales: more to extract.', when: 'Early maps' },
+    { name: 'Pocket Sand', kind: 'notable', why: 'Stronger Blind.', when: 'Early maps' },
+    { name: 'Substitution', kind: 'notable', why: 'Shades absorb damage for you; tougher Shades.', when: 'Early maps' },
+    { name: 'Honed Blade', kind: 'notable', why: '+50% damage against rares and bosses.', when: 'Maps, weapon set I (daggers)' },
+    { name: 'Perandus Heirloom', kind: 'notable', why: 'Longer dagger reach.', when: 'Maps, weapon set I (daggers)' },
+    { name: 'Oath of the Brotherhood', kind: 'notable', why: 'Stealth pulls in remnants; stronger remnants.', when: 'Maps, weapon set I (daggers)' },
+    { name: 'Devastating Devices', kind: 'notable', why: 'Traps fired from Stealth can rearm.', when: 'Maps, weapon set II (trap)' },
+    { name: 'Prospero\'s Pact', kind: 'notable', why: 'Traps fired from Stealth make hits Lucky.', when: 'Maps, weapon set II (trap)' },
+    { name: 'Electrotherapy', kind: 'notable', why: 'Electrocute buildup and skill speed.', when: 'Maps, weapon set II (trap)' },
   ],
   ascendancyOrder: [
     { lab: 'Trial 1 (Act 2)', name: 'Into the Shadows (Elusive Shade)', effect: 'Enter Stealth when hit; Deflect all hits while in Stealth. Take Reaper\'s Touch first instead if you want damage.' },
@@ -304,11 +326,11 @@ const dagger: Build = {
     { name: 'Foxshade', slot: 'Body Armour', when: 'leveling', why: 'Evasion and movement speed.', look: ['Highest flat Evasion Rating'] },
     { name: 'Goldrim', slot: 'Helmet', when: 'leveling', why: 'Easy early resistances.', look: ['Fixed mods: any copy works'] },
     { name: "Erian's Cobble", slot: 'Helmet', when: 'leveling', why: 'Level 11 helmet; every line rolls from zero, so copies vary a lot.', look: ['Critical Hit Chance', 'maximum Life', 'Attributes'] },
-    { name: 'Blackheart', slot: 'Ring', when: 'leveling', why: 'Added chaos damage and Intimidate.' },
+    { name: 'Blackheart', slot: 'Ring', when: 'leveling', why: 'Added chaos damage and Intimidate.', look: ['Highest added Chaos Damage to Attacks', 'Highest Life Regeneration'] },
     { name: 'Death Rush', slot: 'Ring', when: 'leveling', why: 'Level 26: Onslaught on kill and life leech.', look: ['Highest Accuracy Rating'] },
     { name: "Atsak's Sight", slot: 'Helmet', when: 'leveling', why: 'Level 28: crit chance (hard to find early), and crits poison.', look: ['Highest Critical Hit Chance'] },
     { name: 'Elysium', slot: 'One Hand Sword (weapon set II)', when: 'endgame', why: 'Cheap utility sword for armour break and bigger area.', look: ['Highest Area of Effect', 'Armour Break'] },
-    { name: "Lavianga's Spirits", slot: 'Mana Flask', when: 'endgame', why: 'Steady mana without pressing your flask.' },
+    { name: "Lavianga's Spirits", slot: 'Mana Flask', when: 'endgame', why: 'Steady mana without pressing your flask.', look: ['Least reduced Amount Recovered (70%)'] },
   ],
   flasks: [
     'Flasks are your strongest defence in the campaign: Greater Life/Mana at 10-15, then buy bigger ones.',
@@ -331,6 +353,7 @@ const dagger: Build = {
     'Too many buttons? Cut Freezing/Electrocution Trap, then Viper Strike once Shadow Assault + Crescendo is in.',
   ],
   sources: [
+    { label: 'Conquest Capped: Dagger Assassin 1.0 (passive tree)', url: 'https://conquestcapped.com/guides/path-of-exile-2/dagger-assassin-build/' },
     { label: 'Maxroll: Dagger Shadow leveling guide', url: 'https://maxroll.gg/poe2/build-guides/the-dagger-shadow-leveling-guide' },
     { label: 'poe2db: Assassin', url: 'https://poe2db.tw/us/Assassin' },
   ],
@@ -385,7 +408,7 @@ const darts: Build = {
     },
     {
       level: 22,
-      title: 'Freezing Mark replaces Thunderstorm + ascendancy',
+      title: 'Freezing Mark replaces Thunderstorm + ascendancy', drop: ['Thunderstorm'],
       setups: [{ skill: 'Freezing Mark', supports: ['Prolonged Duration I'] }],
       notes: ["First trial: Target: The Lord's Labyrinth (Dart Traps) right away."],
     },
@@ -431,7 +454,7 @@ const darts: Build = {
     { name: "Torturer's Thrill", kind: 'notable', why: 'Impale.' },
     { name: 'Vivisection', kind: 'notable', why: 'Impale.' },
     { name: 'Lasting Anguish', kind: 'notable', why: 'Impale duration.' },
-    { name: 'Shuriken', kind: 'notable', why: 'Impale / projectile damage.' },
+    { name: 'Search the tree: "Impale"', kind: 'notable', why: 'Impale and projectile damage notables near the Shadow start.' },
     { name: 'Spectral Ward', kind: 'notable', why: 'Evasion / Energy Shield.' },
     { name: 'Shimmering', kind: 'notable', why: 'Evasion / Energy Shield.' },
     { name: 'Mindful Awareness', kind: 'notable', why: 'Energy Shield.' },

@@ -2,6 +2,7 @@ import { useState, type ReactNode, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import type { Gem, UniqueItem } from '../lib/types';
 import { findGem, findUnique, type UniqueInfo } from '../data';
+import { useMine, useStore } from '../lib/store';
 import type { ParsedItem } from '../lib/item';
 
 /** Hover wrapper that shows a tooltip next to the cursor, like hovering an item in game. */
@@ -64,20 +65,37 @@ export function GemTooltip({ gem }: { gem: Gem }) {
 }
 
 /** A gem shown the way you'd spot it in game: its real icon, then its name. Hover for the full in-game tooltip.
- *  The icon's thin border is the attribute colour (red Str, green Dex, blue Int). */
-export function GemName({ name, size = 'md' }: { name: string; size?: 'lg' | 'md' | 'sm'; socket?: boolean }) {
+ *  The icon's thin border is the attribute colour (red Str, green Dex, blue Int).
+ *  track: click the gem to mark "I have this"; owned gems turn green.
+ *  owner: for a support, the skill it is socketed in. Each skill needs its own copy, so a tick only counts for that skill. */
+export function GemName({ name, size = 'md', track = false, owner }: { name: string; size?: 'lg' | 'md' | 'sm'; socket?: boolean; track?: boolean; owner?: string }) {
   const gem = findGem(name);
-  if (!gem) return <span className="gemref unknown" title="Not in the companion's gem list yet"><span className="gem-ico none" /> <span className="gem-name">{name}</span></span>;
-  return (
-    <Hover tip={<GemTooltip gem={gem} />}>
-      <span className={`gemref ${size} ${gem.kind}`}>
-        {gem.icon
-          ? <img className={`gem-ico ${gem.color}`} src={gem.icon} alt="" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-          : <span className={`gem-ico ${gem.color} none`} />}
-        <span className="gem-name">{gem.name}</span>
-      </span>
-    </Hover>
+  const { owned } = useMine();
+  const { d } = useStore();
+  const label = gem?.name ?? name;
+  const key = owner ? ownKey(owner, label) : label;
+  const have = track && owned.has(key);
+  const body = (
+    <span
+      className={`gemref ${size} ${gem?.kind ?? ''} ${gem ? '' : 'unknown'} ${track ? 'track' : ''} ${have ? 'have' : ''}`}
+      onClick={track ? (e) => { e.stopPropagation(); d({ type: 'own', gem: key, on: !have }); } : undefined}
+      title={track ? (have ? 'You have this (click to undo)' : owner ? `Click once ${label} is socketed in ${owner}` : 'Click once you have this gem') : undefined}
+    >
+      <GemIcon gem={gem} />
+      <span className="gem-name">{label}</span>
+      {have && <span className="have-tick">✓</span>}
+    </span>
   );
+  return gem ? <Hover tip={<GemTooltip gem={gem} />}>{body}</Hover> : body;
+}
+
+/** Key for "this support is socketed in this skill". */
+export const ownKey = (skill: string, support: string) => `${skill} › ${support}`;
+
+/** The gem's art, or a placeholder when the game files and wiki have none (some ascendancy skills). */
+export function GemIcon({ gem, cls = '' }: { gem?: Gem; cls?: string }) {
+  if (gem?.icon) return <img className={`gem-ico ${gem.color} ${cls}`} src={gem.icon} alt="" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />;
+  return <span className={`gem-ico ${gem?.color ?? ''} none ${cls}`} title="No art published for this skill yet">{gem ? '✦' : '?'}</span>;
 }
 
 /** Tooltip for a unique: real mods from the game data plus the companion's note on why you'd want it.

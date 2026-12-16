@@ -61,7 +61,7 @@ const thunder: Build = {
     },
     {
       level: 14,
-      title: 'Devour replaces Killing Palm',
+      title: 'Devour replaces Killing Palm', drop: ['Killing Palm'],
       setups: [{ skill: 'Devour', supports: ['Thrill of the Kill I'], note: 'Later: Gorge, Charge Profusion.' }],
     },
     {
@@ -72,7 +72,7 @@ const thunder: Build = {
     },
     {
       level: 22,
-      title: 'Storm Wave + Siphoning Strike + first Ascendancy',
+      title: 'Storm Wave + Siphoning Strike + first Ascendancy', drop: ['Wind Blast', 'Entangle'],
       setups: [
         { skill: 'Storm Wave', supports: ['Rage I'], note: 'Replaces Wind Blast. Shocks the boss. Second Jeweller\'s Orb here.' },
         { skill: 'Siphoning Strike', supports: [], note: 'Consumes Shock → shockwave + Power Charge. Never link Rapid Attacks.' },
@@ -284,7 +284,7 @@ const iceStorm: Build = {
     { name: 'Dizzying Sweep', kind: 'notable', why: 'AoE.' },
     { name: 'Frantic Reach', kind: 'notable', why: 'AoE.' },
     { name: 'Chakra of Rhythm', kind: 'notable', why: 'Combo: 2 Combo per Shattering Palm with Rune of Culmination.' },
-    { name: 'Heart of the Well', kind: 'notable', why: 'Endgame.', when: 'Endgame' },
+    { name: 'Jewel socket: Heart of the Well', kind: 'cluster', why: 'Socket the Heart of the Well jewel (see Gear) in a tree jewel socket.', when: 'Endgame' },
   ],
   ascendancyOrder: [
     { lab: 'Trial 1 (Act 2)', name: 'Hollow Focus Technique', effect: 'Bells for AoE + stun. (The guide author starts with Way of the Mountain; Hollow Focus is simpler.)' },
@@ -303,7 +303,7 @@ const iceStorm: Build = {
     { slot: 'belt', stats: [S.life(3), S.resists(3)] },
   ],
   uniques: [
-    { name: 'Skysliver', slot: 'Spear', when: 'leveling', why: 'Optional cheap leveling buy.' },
+    { name: 'Skysliver', slot: 'Spear', when: 'leveling', why: 'Optional cheap leveling buy.', look: ['Highest Attack Speed', 'Highest added Lightning Damage'] },
     { name: 'Grip of Winter', slot: 'Gloves', when: 'early maps', why: 'Makes freezing easy if you don\'t have Vestige yet.', look: ['Highest Freeze Buildup', 'Chill Magnitude'] },
     { name: 'Wake of Destruction', slot: 'Boots', when: 'early maps', why: 'Optional (level 16): Shocked Ground as you walk.', look: ['Highest Adds Lightning Damage', 'Armour and Energy Shield %'] },
     { name: 'Vestige of Darkness', slot: 'Helmet', when: 'early maps', why: 'Blind aura and easier freezes.', look: ['Highest Armour and Energy Shield %'] },
@@ -328,7 +328,7 @@ const chayula: Build = {
   classId: 'monk',
   name: 'Poisonburst Arrow Acolyte of Chayula',
   ascendancy: 'Acolyte of Chayula',
-  tagline: 'Ranged chaos/poison bow Monk: chain-exploding poison packs and an Archon form for bosses. Safer in co-op.',
+  tagline: 'Ranged chaos/poison bow Monk: chain-exploding poison packs and an Archon form for bosses.',
   summary:
     'A Monk who uses a bow. Poisonburst Arrow poisons and sets off chain explosions with Herald of Plague; Toxic Growth pustules handle bosses, and Archon of Chayula adds chaos tornadoes. Chayula\'s Gift makes chaos resistance trivial. This is the most-played Chayula style, but it is not a quarterstaff build.',
   howItWorks: [
@@ -362,7 +362,7 @@ const chayula: Build = {
     },
     {
       level: 14,
-      title: 'Toxic Growth for bosses',
+      title: 'Toxic Growth for bosses', drop: ['Lightning Arrow'],
       setups: [{ skill: 'Toxic Growth', supports: ['Concentrated Area'] }],
     },
     {
@@ -421,4 +421,182 @@ const chayula: Build = {
   sources: [{ label: 'Maxroll: Poisonburst Arrow Acolyte of Chayula', url: 'https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide' }],
 };
 
-export const monkBuilds: Build[] = [thunder, iceStorm, chayula];
+// ======================================================================= 4. Chaos Eclipse Acolyte of Chayula (daggers)
+// Source: KOSX_01's league-start build (theory video + Dec 14 day-3 update). The videos give skills, supports,
+// ascendancy, gear and tree direction but no level-by-level route, so the leveling order follows Maxroll's
+// Dagger Shadow leveling guide, which uses the same dagger skills.
+const eclipse: Build = {
+  id: 'monk-chaos-eclipse-chayula',
+  classId: 'monk',
+  name: 'Chaos Eclipse Acolyte of Chayula',
+  ascendancy: 'Acolyte of Chayula',
+  tagline: 'A dagger Monk: dash in from Stealth, collect purple flames for extra chaos damage, and explode whole packs.',
+  summary:
+    'This Monk swaps the staff for two daggers and uses the Shadow\'s dagger skills. Purple Chayula flames turn your base damage into extra chaos damage, Herald of Chayula makes packs explode in chain reactions, and Eclipse makes every attack an Ambush. KOSX_01 had it mapping T15s on day 3.',
+  howItWorks: [
+    'Shroud: dash into Stealth. Attacks from Stealth (Ambushes) hit much harder.',
+    'Blade of Night: your clear. Dash into a pack; enemies it hits drop Darkness when they die.',
+    'Into the Breach + Lucid Dreaming: only purple flames spawn. Each one you pick up = more damage as extra chaos (up to 10).',
+    'Herald of Chayula: kills explode for chaos damage and chain through the pack.',
+    'Eclipse (level 52): every attack counts as an Ambush for a while. Recharges almost every pack.',
+    'Bosses: Blade of Night → Shroud → Ethereal Knives to build Darkness → Eclipse → Shadow Assault.',
+  ],
+  playstyle: 'Fast melee: Shroud and Blade of Night on repeat, Eclipse whenever it is ready, Shadow Assault on bosses.',
+  difficulty: 4,
+  budget: 'Medium: dagger upgrades matter a lot',
+  strengths: ['Explosive pack clear (Herald chain reactions)', 'Good single target with Shadow Assault', 'Very high chaos resistance; part of physical damage becomes chaos'],
+  weaknesses: ['Feels bad until your daggers are good (needs attack speed + crit)', 'Lots of buttons and mechanics', 'You must keep picking up flames'],
+  proof: 'KOSX_01\'s league-start build: theory video, then a day-3 update (Dec 14, ~42k views) mapping T15s. The skills, supports and ascendancy are from the videos. The leveling order is adapted from Maxroll\'s dagger leveling guide, since the videos don\'t give a leveling route.',
+  leveling: [
+    {
+      level: 1,
+      title: 'Get daggers, Shroud + Viper Strike',
+      setups: [
+        { skill: 'Shroud', supports: [] },
+        { skill: 'Viper Strike', supports: ['Brutality I'], note: 'Your boss skill early: hits very hard from Stealth.' },
+        { skill: 'Ethereal Knives', supports: [] },
+      ],
+      notes: ['Monk starts with a staff: switch to daggers right away. Craft a Crone Knife in the Red Vale (Transmute + Augment) and buy a second one.', 'Pick Dagger skill gems when you cut uncut gems.'],
+    },
+    {
+      level: 6,
+      title: 'Blade of Night becomes your clear',
+      setups: [
+        { skill: 'Blade of Night', supports: ['Rapid Attacks I', 'Magnified Area I'] },
+        { skill: 'Shroud', supports: ['Conceal'], note: 'Keep Shroud\'s gem level low to save mana.' },
+        { skill: 'Viper Strike', supports: ['Brutality I'] },
+      ],
+      notes: ['Clear: Shroud → Blade of Night Ambush → repeat.'],
+    },
+    {
+      level: 10,
+      title: 'First Spirit gem',
+      setups: [{ skill: 'Wind Dancer', supports: [], note: 'Needs the +30 Spirit from the King in the Mists (Act 1).' }],
+      notes: ['Upgrade daggers every 5-10 levels: flat damage, attack speed, crit chance.'],
+    },
+    {
+      level: 14,
+      title: 'Shadow Assault for bosses',
+      setups: [{ skill: 'Shadow Assault', supports: ['Concentrated Area', 'Crescendo I'], note: 'Ends its combo by making a Shade; Crescendo repeats the end for two.' }],
+      notes: ['Boss: Blade of Night → Shroud → Ethereal Knives (from Stealth) → Shadow Assault.'],
+    },
+    {
+      level: 22,
+      title: 'First Ascendancy: Into the Breach',
+      setups: [{ skill: 'Into the Breach', supports: ['Abundant Remnants I', 'Harmonic Remnants I'], note: 'Flames spawn around you: walk over them.' }],
+      notes: ['Trial of the Sekhemas: take Waking Dream.'],
+    },
+    {
+      level: 31,
+      title: 'Purple flames only + boss curse',
+      setups: [
+        { skill: 'Despair', supports: [], note: 'Curse bosses: they take more chaos damage.' },
+        { skill: 'Ghost Dance', supports: [], note: 'Second Spirit gem once you have the Act 3 Spirit.' },
+      ],
+      notes: ['Trial of Chaos: take Lucid Dreaming and choose purple (Choice of Power).', 'From now on stack flat damage on daggers, rings and gloves: the flames multiply it.'],
+    },
+    {
+      level: 52,
+      title: 'Eclipse',
+      setups: [{ skill: 'Eclipse', supports: ['Glorious Carnage', 'Rapid Casting I', 'Reprieve'], note: 'Every attack counts as an Ambush while it lasts.' }],
+      notes: ['Third Ascendancy: Herald of the Dreamer (Herald of Chayula). Fourth: Chayula\'s Gift.'],
+    },
+  ],
+  endgame: [
+    { skill: 'Blade of Night', supports: ['Close Combat II', 'Magnified Area II', 'Momentum', 'Rapid Attacks II'], note: 'Main clear.' },
+    { skill: 'Shadow Assault', supports: ['Concentrated Area', 'Crescendo II', 'Close Combat I', 'Rapid Attacks I'], note: 'Single target and Shade maker.' },
+    { skill: 'Herald of Chayula', supports: ['Chaos Mastery', 'Magnified Area I', 'Close Combat I', 'Chaos Attunement'], note: 'Half your clear: chain explosions.' },
+    { skill: 'Into the Breach', supports: ['Abundant Remnants II', 'Harmonic Remnants II', 'Remnant Potency'] },
+    { skill: 'Shroud', supports: ['Conceal', 'Volatile Shades', 'Resilient Shades II', 'Cooldown Recovery II'] },
+    { skill: 'Eclipse', supports: ['Glorious Carnage', 'Rapid Casting II', 'Reprieve'] },
+    { skill: 'Ethereal Knives', supports: ['Rapid Attacks I'], note: 'Only to build Darkness on bosses.' },
+    { skill: 'Wind Dancer', supports: [] },
+    { skill: 'Ghost Dance', supports: [] },
+    { skill: 'Withering Presence', supports: [] },
+    { skill: 'Despair', supports: [] },
+  ],
+  passives: [
+    { name: 'Flow Like Water', kind: 'notable', why: 'Right next to the start: attack speed.', when: 'Act 1' },
+    { name: 'Concussive Attack', kind: 'notable', why: 'Big attack damage boost early.', when: 'Act 1' },
+    { name: 'Essence of the Storm', kind: 'notable', why: 'Free extra lightning damage while levelling.', when: 'Act 1' },
+    { name: 'Eye for Trouble', kind: 'notable', why: 'More damage on packs that just noticed you.', when: 'Act 1' },
+    { name: 'Essence of the Mountain', kind: 'notable', why: 'Extra cold damage early; refunded in Acts 3-4.', when: 'Act 1' },
+    { name: 'Dizzying Sweep', kind: 'notable', why: 'Bigger area for Blade of Night.', when: 'Act 2' },
+    { name: 'Conservative Casting', kind: 'notable', why: 'Mana sustain: dagger skills get expensive.', when: 'Act 2' },
+    { name: 'Blinding Strike', kind: 'notable', why: 'Attack damage plus Blind for safety.', when: 'Acts 3-4' },
+    { name: 'A Debt to Darkness', kind: 'notable', why: 'More Darkness to spend, longer-lived Shades.', when: 'Acts 3-4' },
+    { name: 'Dissimulation', kind: 'notable', why: '+1 Shade: another copy of your attacks.', when: 'Acts 3-4' },
+    { name: 'Oath of the Brotherhood', kind: 'notable', why: 'Stealth pulls in remnants; stronger remnants.', when: 'Acts 3-4' },
+    { name: 'Silent Steps', kind: 'notable', why: 'Big crit damage on Ambushes (attacks from Stealth).', when: 'Acts 3-4' },
+    { name: 'Perandus Heirloom', kind: 'notable', why: 'Longer dagger reach.', when: 'Acts 3-4' },
+    { name: 'Engineering Enigma', kind: 'notable', why: 'Travel-path pick while levelling; refunded at maps.', when: 'Acts 3-4' },
+    { name: 'Catalytic Trigger', kind: 'notable', why: 'Travel-path pick while levelling; refunded at maps.', when: 'Acts 3-4' },
+    { name: 'Prospero\'s Pact', kind: 'notable', why: 'Traps fired from Stealth make hits Lucky.', when: 'Acts 3-4' },
+    { name: 'Clever Construction', kind: 'notable', why: 'Travel-path pick while levelling; refunded at maps.', when: 'Acts 3-4' },
+    { name: 'Flow State', kind: 'notable', why: 'Skill speed and mana regen.', when: 'Acts 3-4' },
+    { name: 'Distracted Target', kind: 'notable', why: 'More crit on Blinded enemies (Blinding Strike, Shroud).', when: 'Acts 5-6' },
+    { name: 'Killer Instinct', kind: 'notable', why: 'Big attack damage while at full life.', when: 'Acts 5-6' },
+    { name: 'Deceptive Coin', kind: 'notable', why: '+1 Shade, and enemy hits roll lower.', when: 'Acts 5-6' },
+    { name: 'Whispers from the Dark', kind: 'notable', why: 'Enemies near Shades are Haunted.', when: 'Acts 5-6' },
+    { name: 'Torturer\'s Thrill', kind: 'notable', why: 'Impale damage; refunded at maps.', when: 'Acts 5-6' },
+    { name: 'Withering Disintegration', kind: 'keystone', why: 'Core of the endgame: Wither makes your chaos hits land harder. You deal no damage over time.', when: 'Early maps' },
+    { name: 'Deep Trance', kind: 'notable', why: 'Attack speed and cheaper skills.', when: 'Early maps' },
+    { name: 'The Soul Meridian', kind: 'notable', why: 'Deflection, energy shield and mana efficiency.', when: 'Early maps' },
+    { name: 'Remnant Attraction', kind: 'notable', why: 'Pick up flames from further away, and more of them.', when: 'Early maps' },
+    { name: 'Teachings of the Brotherhood', kind: 'notable', why: 'Mana and ES sustain in Stealth.', when: 'Early maps' },
+    { name: 'Commandments of Silence', kind: 'notable', why: 'Spending Darkness boosts chaos damage.', when: 'Early maps' },
+    { name: 'Event Horizon', kind: 'notable', why: 'Large chaos damage boost; costs a little life per chaos skill.', when: 'Early maps' },
+    { name: 'Spaghettification', kind: 'notable', why: 'Attributes and chaos damage; lowers your chaos resistance.', when: 'Early maps' },
+    { name: 'Blighted Blade', kind: 'notable', why: 'Ambushes apply Wither, which Withering Disintegration needs.', when: 'Early maps' },
+    { name: 'Chakra of Thought', kind: 'notable', why: 'Attack speed while you have mana.', when: 'Early maps' },
+    { name: 'Crashing Wave', kind: 'notable', why: 'More damage after any crit (nearly always).', when: 'Early maps' },
+    { name: 'Inner Faith', kind: 'notable', why: 'Evasion, energy shield, weaker curses on you.', when: 'Early maps' },
+    { name: 'Mindful Awareness', kind: 'notable', why: 'Evasion and energy shield.', when: 'Early maps' },
+    { name: 'Shatter Palm', kind: 'notable', why: 'Crit damage; refunded in the endgame.', when: 'Early maps' },
+    { name: 'The Hollowkeeper', kind: 'notable', why: 'Halves curses and ailments on you.', when: 'Endgame' },
+    { name: 'First Teachings of the Keeper', kind: 'notable', why: 'Deflection, ES recharge, resistances.', when: 'Endgame' },
+    { name: 'First Principle of the Hollow', kind: 'notable', why: 'Evasion, energy shield, resistances.', when: 'Endgame' },
+    { name: 'Immaterial', kind: 'notable', why: 'Much more evasion while you have energy shield.', when: 'Endgame' },
+    { name: 'Patient Barrier', kind: 'notable', why: '50% more energy shield.', when: 'Endgame' },
+    { name: 'Spectral Ward', kind: 'notable', why: 'Energy shield from your evasion body armour.', when: 'Endgame' },
+  ],
+  ascendancyOrder: [
+    { lab: 'Trial 1 (Act 2)', name: 'Waking Dream', effect: 'Grants Into the Breach: Chayula flames spawn around you.' },
+    { lab: 'Trial 2 (Act 3)', name: 'Lucid Dreaming (choose purple)', effect: 'Only purple flames, 50% stronger, picked up from further away.' },
+    { lab: 'Trial 3 (maps)', name: 'Herald of the Dreamer', effect: 'Herald of Chayula: kills explode in chain reactions. Huge clear.' },
+    { lab: 'Trial 4 (maps)', name: "Chayula's Gift", effect: 'Doubled chaos resistance, +10% max chaos res, 20% of physical damage taken as chaos. Later swap for Archon of Chayula once you can afford the Dominion amulet anoint.' },
+  ],
+  gear: [
+    { slot: 'weapon', base: 'Two daggers: flat damage of any type', stats: [S.weaponFlat(3), S.attackSpeed(3), S.critChance(3), S.shadeLimit(2), S.weaponPhys(1)], note: 'Any type of flat damage is fine: the flames turn it all into chaos. Don\'t chase % physical damage.' },
+    { slot: 'gloves', stats: [S.flatAttackAny(3), S.remnantRange(2), S.resists(2), S.life(2), S.evasionEs(1)] },
+    { slot: 'ring', stats: [S.flatAttackAny(3), S.resists(3), S.life(2)], note: 'As many flat damage lines as you can get.' },
+    { slot: 'amulet', stats: [S.meleeLevels(3), S.critChance(2), S.life(2), S.resists(2)], note: 'Late: anoint Dominion to run Archon of Chayula without downtime.' },
+    { slot: 'helmet', stats: [S.life(3), S.resists(3), S.evasionEs(2), S.critChance(2)] },
+    { slot: 'body', stats: [S.life(3), S.resists(3), S.evasionEs(2), S.physAsChaos(2)] },
+    { slot: 'boots', stats: [S.move(3), S.life(2), S.resists(2), S.evasionEs(1)] },
+    { slot: 'belt', stats: [S.life(3), S.resists(3), S.chaosRes(2)], note: 'Get about 40% chaos resistance: Chayula\'s Gift doubles it.' },
+  ],
+  uniques: [
+    { name: "Seske's Spoon", slot: 'Dagger', when: 'leveling', why: 'From the dagger leveling guide (the videos name no leveling uniques). Strong level 5 dagger.', look: ['Highest Adds Physical Damage'] },
+    { name: 'Foxshade', slot: 'Body Armour', when: 'leveling', why: 'From the dagger leveling guide: evasion and movement speed.', look: ['Highest flat Evasion Rating'] },
+    { name: 'Goldrim', slot: 'Helmet', when: 'leveling', why: 'Easy early resistances.', look: ['Fixed mods: any copy works'] },
+  ],
+  flasks: ['Life flask with Instant recovery; upgrade at 10, 16, 23, 30, 40.', 'Mana flask: attacks are mana hungry before your damage is good.'],
+  defences: ['Evasion + Energy Shield hybrid', 'Wind Dancer: up to 30% more evasion', 'Ghost Dance: Energy Shield back when hit', 'Chayula\'s Gift: doubled chaos resistance, part of physical damage taken as chaos', 'Stealth and Reprieve slows'],
+  mistakes: [
+    'Not upgrading daggers: the build feels terrible until attack speed and crit are good.',
+    'Stacking % physical or % elemental damage. Stack flat damage and % chaos damage instead.',
+    'Leaving flames on the ground: pick them up, or get remnant pickup range on gloves.',
+    'Ignoring chaos resistance: you only need about 40% before Chayula\'s Gift doubles it.',
+    'Using Rage supports: they fight with Darkness.',
+    'Taking Archon of Chayula without the Dominion anoint: it has a long cooldown.',
+  ],
+  sources: [
+    { label: 'Conquest Capped: Eclipse Dagger Chayula (passive tree)', url: 'https://conquestcapped.com/guides/path-of-exile-2/eclipse-chayula-build/' },
+    { label: 'KOSX_01: Chaos Eclipse Chayula update (video)', url: 'https://www.youtube.com/watch?v=R--Y8BA2tBU' },
+    { label: 'KOSX_01: league-start theory (video)', url: 'https://www.youtube.com/watch?v=R2hL7JzYcxE' },
+    { label: 'Maxroll: Dagger Shadow leveling (same skills)', url: 'https://maxroll.gg/poe2/build-guides/the-dagger-shadow-leveling-guide' },
+  ],
+};
+
+export const monkBuilds: Build[] = [eclipse, thunder, iceStorm, chayula];

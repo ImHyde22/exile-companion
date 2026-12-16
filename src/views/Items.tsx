@@ -1,17 +1,13 @@
 import { useState } from 'react';
 import { useStore } from '../lib/store';
-import { activeBuild, classes, findUnique } from '../data';
+import { activeBuild, findUnique } from '../data';
 import { judgeItem, type ParsedItem } from '../lib/item';
 import { ItemTooltip } from '../components/Tooltip';
 
 function Verdict({ item }: { item: ParsedItem }) {
   const { s } = useStore();
-  const verdicts = classes.map((c) => {
-    const b = activeBuild(c.id, s.buildId[c.id]);
-    return { cls: c, build: b, v: judgeItem(item, b) };
-  });
-  const mine = verdicts.find((x) => x.cls.id === s.classId)!;
-  const other = verdicts.find((x) => x.cls.id !== s.classId)!;
+  const build = activeBuild(s.classId, s.buildId[s.classId]);
+  const mine = { build, v: judgeItem(item, build) };
   const highlight = new Set(mine.v.hits.map((h) => h.mod!.text));
   const uniq = item.rarity === 'Unique' ? findUnique(item.name) : undefined;
   const t = mine.v.totals;
@@ -65,11 +61,6 @@ function Verdict({ item }: { item: ParsedItem }) {
           {t.spirit > 0 && <span className="chip gold">+{t.spirit} spirit</span>}
           {item.itemLevel && <span className="chip">ilvl {item.itemLevel}</span>}
         </div>
-        {other.v.verdict !== 'unknown' && other.v.score > mine.v.score + 10 && (
-          <div className="panel" style={{ marginTop: 10, borderColor: '#3b5a33' }}>
-            ⚭ Better for your <span className="hl">{other.cls.name}</span> friend ({other.build?.name}): {other.v.score}% match. Drop it for them.
-          </div>
-        )}
       </div>
     </div>
   );
@@ -84,7 +75,7 @@ export function Items() {
   return (
     <div>
       <h1>Item check</h1>
-      <p className="lead">Hover an item in game and press <kbd>Ctrl</kbd>+<kbd>C</kbd> (or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> for mod tiers). The companion reads it from the clipboard and tells you whether it's good for your build, or your friend's.</p>
+      <p className="lead">Hover an item in game and press <kbd>Ctrl</kbd>+<kbd>C</kbd> (or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> for mod tiers). The companion reads it from the clipboard and tells you whether it's good for your build.</p>
       {s.items.length > 1 && (
         <div className="row" style={{ margin: '10px 0' }}>
           {s.items.map((it, i) => (
@@ -97,7 +88,7 @@ export function Items() {
       {item ? <div style={{ marginTop: 12 }}><Verdict item={item} /></div> : <p className="empty">No item copied yet.</p>}
 
       <h2>Paste an item</h2>
-      <p className="small dim sans">For items your friends link in chat, or if clipboard watching is off.</p>
+      <p className="small dim sans">For items someone links in chat, or if clipboard watching is off.</p>
       <textarea
         value={paste}
         onChange={(e) => setPaste(e.target.value)}

@@ -1,0 +1,805 @@
+{
+ "Agile Succession": {
+  "stats": [
+   "6% increased Attack Speed",
+   "30% increased Evasion Rating if you have Hit an Enemy Recently"
+  ],
+  "icon": "icons/passives/attackspeed-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Chakra of Rhythm": {
+  "stats": [
+   "6% increased Attack Speed",
+   "20% Chance to build an additional Combo on Hit"
+  ],
+  "icon": "icons/passives/monkstrengthchakra-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Chaos Inoculation": {
+  "stats": [
+   "Maximum Life is 1",
+   "Immune to Chaos Damage and Bleeding"
+  ],
+  "icon": "icons/passives/keystonechaosinoculation-passive-skill-icon.png",
+  "kind": "keystone"
+ },
+ "Concussive Attack": {
+  "stats": [
+   "25% increased Attack Damage",
+   "5% chance to Daze on Hit"
+  ],
+  "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Conservative Casting": {
+  "stats": [
+   "20% increased Mana Regeneration Rate",
+   "15% increased Mana Cost Efficiency"
+  ],
+  "icon": "icons/passives/manaregeneration-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Crashing Wave": {
+  "stats": [
+   "25% increased Damage if you've dealt a Critical Hit in the past 8 seconds"
+  ],
+  "icon": "icons/passives/criticalstrikesnotable-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Dizzying Sweep": {
+  "stats": [
+   "15% increased Attack Area Damage",
+   "5% chance to Daze on Hit",
+   "10% increased Area of Effect for Attacks"
+  ],
+  "icon": "icons/passives/areadmgnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Enhanced Reflexes": {
+  "stats": [
+   "20% increased Evasion Rating",
+   "8% increased Dexterity",
+   "Gain Deflection Rating equal to 5% of Evasion Rating"
+  ],
+  "icon": "icons/passives/evade-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Essence of the Mountain": {
+  "stats": [
+   "Gain 5% of Damage as Extra Cold Damage",
+   "20% increased Freeze Buildup"
+  ],
+  "icon": "icons/passives/colddamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "First Principle of the Hollow": {
+  "stats": [
+   "20% increased Evasion Rating",
+   "20% increased maximum Energy Shield",
+   "+5% to Cold Resistance",
+   "+5% to Lightning Resistance"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "First Teachings of the Keeper": {
+  "stats": [
+   "Gain Deflection Rating equal to 8% of Evasion Rating",
+   "10% faster start of Energy Shield Recharge",
+   "+5% to Fire Resistance",
+   "+5% to Chaos Resistance"
+  ],
+  "icon": "icons/passives/energyshieldrechargedeflect.webp",
+  "kind": "notable"
+ },
+ "Flow Like Water": {
+  "stats": [
+   "8% increased Attack and Cast Speed",
+   "+5 to Dexterity and Intelligence"
+  ],
+  "icon": "icons/passives/harrier-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Frantic Reach": {
+  "stats": [
+   "18% increased Area of Effect for Attacks",
+   "20% reduced Accuracy Rating"
+  ],
+  "icon": "icons/passives/areadmgnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "General Electric": {
+  "stats": [
+   "40% increased chance to Shock",
+   "5% increased Attack and Cast Speed with Lightning Skills"
+  ],
+  "icon": "icons/passives/lightningint-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Hail": {
+  "stats": [
+   "Empowered Attacks Gain 16% of Damage as Extra Cold Damage"
+  ],
+  "icon": "icons/passives/colddamage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Harness the Elements": {
+  "stats": [
+   "20% increased Damage for each type of Elemental Ailment on Enemy"
+  ],
+  "icon": "icons/passives/elementaldamage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Heavy Frost": {
+  "stats": [
+   "Hits ignore non-negative Elemental Resistances of Frozen Enemies",
+   "20% increased Freeze Buildup"
+  ],
+  "icon": "icons/passives/colddamage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Hollow Focus Technique": {
+  "stats": [
+   "Grants Skill: Hollow Focus"
+  ],
+  "icon": "icons/passives/martialartistspectralbell-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Hollow Palm Technique": {
+  "stats": [
+   "Can Attack as though using a Quarterstaff while both of your hand slots are empty",
+   "Unarmed Attacks that would use an Equipped Quarterstaff's damage have:",
+   "• Base Unarmed Physical damage replaced with damage based on their Skill Level",
+   "• 1% more Attack Speed per 75 Item Evasion on Equipped Armour Items",
+   "• +0.1% to Critical Hit Chance per 10 Item Energy Shield on Equipped Armour Items"
+  ],
+  "icon": "icons/passives/hollowpalmtechniquekeystone-passive-skill-icon.png",
+  "kind": "keystone"
+ },
+ "Imbibed Power": {
+  "stats": [
+   "25% increased Damage during any Flask Effect",
+   "6% increased Attack Speed during any Flask Effect"
+  ],
+  "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Killer Instinct": {
+  "stats": [
+   "40% increased Attack Damage while on Full Life",
+   "60% increased Attack Damage while on Low Life"
+  ],
+  "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Martial Master": {
+  "stats": [
+   "Gain Combo from all Attack Hits",
+   "Skills can build and retain Combo regardless of Weapon Set"
+  ],
+  "icon": "icons/passives/martialartistallattacksgeneratecombo-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "One with the Storm": {
+  "stats": [
+   "Quarterstaff Skills that consume Power Charges count as consuming an additional Power Charge"
+  ],
+  "icon": "icons/passives/damagestaff-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Overflowing Power": {
+  "stats": [
+   "+2 to Maximum Power Charges"
+  ],
+  "icon": "icons/passives/chargeint-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Runic Meridians": {
+  "stats": [
+   "Can tattoo Runes onto your body, gaining",
+   "additional Rune-only sockets:",
+   "• 1 Helmet socket",
+   "• 2 Body Armour sockets",
+   "• 1 Gloves socket",
+   "• 1 Boots socket"
+  ],
+  "icon": "icons/passives/martialartistextrarunes-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Spectral Ward": {
+  "stats": [
+   "+1 to Maximum Energy Shield per 12 Item Evasion on Equipped Body Armour"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Step Like Mist": {
+  "stats": [
+   "15% increased Mana Regeneration Rate",
+   "4% increased Movement Speed",
+   "+5 to Dexterity and Intelligence"
+  ],
+  "icon": "icons/passives/minemanareservationnotable-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Storm Surge": {
+  "stats": [
+   "Damage Penetrates 8% Cold Resistance",
+   "Damage Penetrates 15% Lightning Resistance"
+  ],
+  "icon": "icons/passives/lightningdamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Storm Swell": {
+  "stats": [
+   "Damage Penetrates 15% Cold Resistance",
+   "Damage Penetrates 8% Lightning Resistance"
+  ],
+  "icon": "icons/passives/colddamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Tenfold Attacks": {
+  "stats": [
+   "4% increased Attack Speed",
+   "6% increased Attack Speed if you've been Hit Recently",
+   "+10 to Strength"
+  ],
+  "icon": "icons/passives/attackspeed-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Thin Ice": {
+  "stats": [
+   "50% increased Damage with Hits against Frozen Enemies",
+   "20% increased Freeze Buildup"
+  ],
+  "icon": "icons/passives/colddamage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Way of the Mountain": {
+  "stats": [
+   "100% Surpassing chance per enemy Power to gain",
+   "Mountain's Teachings on Immobilising an enemy if",
+   "you have the Way of the Mountain Ascendancy Passive Skill"
+  ],
+  "icon": "icons/passives/martialartistcoveredinstone-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Way of the Stonefist": {
+  "stats": [
+   "Gloves you equip have their Base Type transformed to Fists of Stone while equipped, and",
+   "their Explicit Modifiers are transformed into more powerful related Modifiers",
+   "Ignore Attribute Requirements to equip Gloves"
+  ],
+  "icon": "icons/passives/martialartisthandwraps-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Archon of Chayula": {
+  "stats": [
+   "Grants Skill: Archon of Chayula"
+  ],
+  "icon": "icons/passives/acolyteofchayulaspecialnode-acolyteofchayula-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Blinding Strike": {
+  "stats": [
+   "24% increased Attack Damage",
+   "10% chance to Blind Enemies on Hit with Attacks"
+  ],
+  "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Clever Construction": {
+  "stats": [
+   "25% increased Critical Hit Chance with Traps"
+  ],
+  "icon": "icons/passives/trapdamage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Crippling Toxins": {
+  "stats": [
+   "25% increased Magnitude of Poison you inflict",
+   "25% chance for Attacks to Maim on Hit against Poisoned Enemies"
+  ],
+  "icon": "icons/passives/poison-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Deep Trance": {
+  "stats": [
+   "8% increased Attack Speed",
+   "15% increased Cost Efficiency"
+  ],
+  "icon": "icons/passives/attackspeed-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Distracted Target": {
+  "stats": [
+   "30% increased Critical Hit Chance against Blinded Enemies"
+  ],
+  "icon": "icons/passives/evasionnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Essence of the Storm": {
+  "stats": [
+   "Gain 5% of Damage as Extra Lightning Damage",
+   "30% increased chance to Shock"
+  ],
+  "icon": "icons/passives/storm-weaver-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Event Horizon": {
+  "stats": [
+   "53% increased Chaos Damage",
+   "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+  ],
+  "icon": "icons/passives/chaosdamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Flow State": {
+  "stats": [
+   "5% increased Skill Speed",
+   "15% increased Mana Regeneration Rate"
+  ],
+  "icon": "icons/passives/harrier-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Lasting Toxins": {
+  "stats": [
+   "40% increased Poison Duration",
+   "10% increased Skill Effect Duration"
+  ],
+  "icon": "icons/passives/poison-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Lucid Dreaming": {
+  "stats": [],
+  "icon": "icons/passives/acolyteofchayulaflameselector-acolyteofchayula-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Master Fletching": {
+  "stats": [
+   "20% increased bonuses gained from Equipped Quiver"
+  ],
+  "icon": "icons/passives/attackspeedbow-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Remnant Attraction": {
+  "stats": [
+   "Remnants can be collected from 50% further away",
+   "10% chance to create an additional Remnant"
+  ],
+  "icon": "icons/passives/remnantnotable-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Stacking Toxins": {
+  "stats": [
+   "Targets can be affected by +1 of your Poisons at the same time",
+   "20% reduced Magnitude of Poison you inflict"
+  ],
+  "icon": "icons/passives/poison-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Subterfuge Mask": {
+  "stats": [
+   "+1 to Evasion Rating per 1 Item Energy Shield on Equipped Helmet"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "The Soul Meridian": {
+  "stats": [
+   "8% faster start of Energy Shield Recharge",
+   "Gain Deflection Rating equal to 8% of Evasion Rating",
+   "10% increased Mana Cost Efficiency",
+   "10% increased Reservation Efficiency of Minion Skills"
+  ],
+  "icon": "icons/passives/energyshieldrechargedeflect.webp",
+  "kind": "notable"
+ },
+ "Waking Dream": {
+  "stats": [
+   "Grants Skill: Into the Breach"
+  ],
+  "icon": "icons/passives/acolyteofchayulabreachwalk-acolyteofchayula-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Chakra of Thought": {
+  "stats": [
+   "15% increased Attack Speed while not on Low Mana",
+   "8% of Damage is taken from Mana before Life"
+  ],
+  "icon": "icons/passives/monkmanachakra-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Electrotherapy": {
+  "stats": [
+   "30% increased Electrocute Buildup",
+   "5% increased Skill Speed"
+  ],
+  "icon": "icons/passives/lightningdamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Immaterial": {
+  "stats": [
+   "30% increased Evasion Rating while you have Energy Shield",
+   "50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Inner Faith": {
+  "stats": [
+   "20% increased Evasion Rating",
+   "20% increased maximum Energy Shield",
+   "25% reduced effect of Curses on you"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Life from Death": {
+  "stats": [
+   "Recover 3% of maximum Life on Kill"
+  ],
+  "icon": "icons/passives/hiredkiller2-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Mindful Awareness": {
+  "stats": [
+   "24% increased Evasion Rating",
+   "24% increased maximum Energy Shield"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Mystic Stance": {
+  "stats": [
+   "12% faster start of Energy Shield Recharge",
+   "30% increased Stun Threshold while on Full Life"
+  ],
+  "icon": "icons/passives/minemanareservationnotable-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Overexposure": {
+  "stats": [
+   "30% increased Exposure Effect"
+  ],
+  "icon": "icons/passives/elementaldamage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Patient Barrier": {
+  "stats": [
+   "50% increased maximum Energy Shield",
+   "20% slower start of Energy Shield Recharge"
+  ],
+  "icon": "icons/passives/energyshield-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Pocket Sand": {
+  "stats": [
+   "50% increased Blind Effect"
+  ],
+  "icon": "icons/passives/evasionnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Shatter Palm": {
+  "stats": [
+   "30% increased Stun Buildup",
+   "20% increased Critical Damage Bonus"
+  ],
+  "icon": "icons/passives/physicaldamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Siphon": {
+  "stats": [
+   "25% increased amount of Mana Leeched",
+   "Recover 2% of maximum Mana on Kill"
+  ],
+  "icon": "icons/passives/manaleechthemednode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Spaghettification": {
+  "stats": [
+   "+13 to all Attributes",
+   "29% increased Chaos Damage",
+   "-7% to Chaos Resistance",
+   "23% reduced Light Radius",
+   "3% increased Movement Speed"
+  ],
+  "icon": "icons/passives/chaosdamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Stripped Defences": {
+  "stats": [
+   "Exposure you inflict lowers Resistances by an additional 5%"
+  ],
+  "icon": "icons/passives/elementaldamage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "The Hollowkeeper": {
+  "stats": [
+   "50% reduced effect of Curses on you",
+   "35% reduced Effect of Non-Damaging Ailments on you"
+  ],
+  "icon": "icons/passives/curseeffectnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Material Solidification": {
+  "stats": [
+   "Gain 8% of Damage as Extra Physical Damage",
+   "15% increased effect of Fully Broken Armour"
+  ],
+  "icon": "icons/passives/armourbreak1bufficon-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Shimmering": {
+  "stats": [
+   "10% faster start of Energy Shield Recharge",
+   "20% increased Evasion Rating if you haven't been Hit Recently",
+   "3% increased Movement Speed while you have Energy Shield"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Herald of the Dreamer": {
+  "stats": [
+   "Grants Skill: Herald of Chayula"
+  ],
+  "icon": "icons/passives/acolyteofchayuladarknessprotectslonger.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Engineering Enigma": {
+  "stats": [
+   "Skills which Throw Traps have +1 Cooldown Uses"
+  ],
+  "icon": "icons/passives/dexterityspeedrecoverynode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Catalytic Trigger": {
+  "stats": [
+   "10% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps"
+  ],
+  "icon": "icons/passives/dexterityspeedrecoverynode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Specialty Sapper": {
+  "stats": [
+   "Electrocute you inflict with Hazards can be Consumed an additional time",
+   "Freeze you inflict with Hazards can be Consumed an additional time",
+   "Hazards have 10% Surpassing Chance to Rearm"
+  ],
+  "icon": "icons/passives/dexterityspeedrecoverynode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Devastating Devices": {
+  "stats": [
+   "Traps Triggered by breaking Stealth gain bonuses based on order Triggered:",
+   "•First Trap: +10% Surpassing chance to Rearm",
+   "•Second Trap: +20% Surpassing chance to Rearm",
+   "•Third Trap: +40% Surpassing chance to Rearm"
+  ],
+  "icon": "icons/passives/trapdamage.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Expert Planning": {
+  "stats": [
+   "Non-Instant Skills with Cooldowns have +1 Cooldown Uses",
+   "30% increased Cooldown Recovery Rate"
+  ],
+  "icon": "icons/passives/inflitratorexpertplanning.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Leave No Trace": {
+  "stats": [
+   "Non-Persistent Area Fire Skills are Detonators",
+   "Skills detonated by Detonators deal 20% more Damage"
+  ],
+  "icon": "icons/passives/inflitratorleavenotrace.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Into the Shadows": {
+  "stats": [
+   "Grants Skill: Into The Shadows"
+  ],
+  "icon": "icons/passives/assassinintotheshadows.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Dark Fortune": {
+  "stats": [
+   "Regenerate 3 Darkness per second",
+   "Darkness Remnants you create also grant 5 Shadowcloak"
+  ],
+  "icon": "icons/passives/assassindarkhunter.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Soul Collector": {
+  "stats": [
+   "Gain 1 Killstreak per Power of slain enemies"
+  ],
+  "icon": "icons/passives/assassinsoulcollector.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Vivisection": {
+  "stats": [
+   "You can apply +5 Maximum Impales on targets"
+  ],
+  "icon": "icons/passives/dexterityimpalenotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Lasting Anguish": {
+  "stats": [
+   "20% reduced Life Regeneration Rate of targets per Impale you have Extracted from them in the past 8 seconds",
+   "25% Surpassing chance to extract an additional Impale"
+  ],
+  "icon": "icons/passives/dexterityimpalenotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Stolen Sight": {
+  "stats": [
+   "Vision is a valuable tool of the master thief. The Stolen Sight Buff grants:",
+   "• 20% more Accuracy Rating",
+   "• 20% more Evasion Rating",
+   "• 30% increased Critical Hit Chance",
+   "Modifiers to Magnitude of Blind you inflict also apply to Stolen Sight."
+  ],
+  "icon": "icons/passives/inflitratorstolensight.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Eye for Trouble": {
+  "stats": [
+   "30% increased Damage against High Alert Enemies",
+   "30% increased Flask Charges gained on kill from High Alert Enemies"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "A Debt to Darkness": {
+  "stats": [
+   "+5 to Maximum Darkness",
+   "20% increased Shade duration"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Dissimulation": {
+  "stats": [
+   "15% increased Light Radius",
+   "+1 to Shade Limit",
+   "Shades have 25% increased maximum Life"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Oath of the Brotherhood": {
+  "stats": [
+   "Collect all Remnants in your Presence when Stealth breaks",
+   "Remnants you create have 20% increased effect"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Silent Steps": {
+  "stats": [
+   "40% increased Critical Damage Bonus with Ambushing Skills",
+   "8% increased Movement Speed while in Stealth"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Perandus Heirloom": {
+  "stats": [
+   "+0.4 metres to Melee Strike Range with Daggers",
+   "20% increased Projectile Speed while wielding a Dagger"
+  ],
+  "icon": "icons/passives/criticaldaggerint.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Prospero's Pact": {
+  "stats": [
+   "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:",
+   "•First Trap: 11% chance for Damage with Hits to be Lucky",
+   "•Second Trap: 33% chance for Damage with Hits to be Lucky",
+   "•Third Trap: 66% chance for Damage with Hits to be Lucky"
+  ],
+  "icon": "icons/passives/trapdamage.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Deceptive Coin": {
+  "stats": [
+   "+1 to Shade Limit",
+   "25% chance for Damage of Enemies Hitting you to be Unlucky"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Whispers from the Dark": {
+  "stats": [
+   "Enemies within 2 metres of your Shades are Haunted"
+  ],
+  "icon": "icons/passives/dexteritystealthnode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Torturer's Thrill": {
+  "stats": [
+   "4% increased Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40%"
+  ],
+  "icon": "icons/passives/dexterityimpalenotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Withering Disintegration": {
+  "stats": [
+   "Withered you inflict also increases Chaos Hit Damage Taken.",
+   "You deal no Damage over Time."
+  ],
+  "icon": "icons/passives/witheringdisintegration.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Teachings of the Brotherhood": {
+  "stats": [
+   "-1 second to Energy Shield Recharge Delay when you enter Stealth",
+   "40% increased Mana Regeneration rate while in Stealth",
+   "Requires Oath of the Brotherhood"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Commandments of Silence": {
+  "stats": [
+   "1% Increased Blind Effect per Darkness spent in the last 8 seconds up to 30%",
+   "1% Increased Chaos Damage per Darkness spent in the last 8 seconds up to 30%",
+   "Requires Teachings of the Brotherhood"
+  ],
+  "icon": "icons/passives/dexteritystealthnotable.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Blighted Blade": {
+  "stats": [
+   "50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills"
+  ],
+  "icon": "icons/passives/criticaldaggerint.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Substitution": {
+  "stats": [
+   "You Recoup 10% of damage taken by your Shades as Life",
+   "Shades have 25% increased maximum Life"
+  ],
+  "icon": "icons/passives/dexteritystealthnode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Honed Blade": {
+  "stats": [
+   "15% increased Accuracy Rating",
+   "50% increased Damage with Hits against Rare and Unique Enemies"
+  ],
+  "icon": "icons/passives/dexterityattackdamagenode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ }
+}

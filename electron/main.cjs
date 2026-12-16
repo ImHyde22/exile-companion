@@ -147,6 +147,7 @@ const RX = {
   slain: /^: (.+?) has (?:been slain|committed suicide)\.?$/,
   joined: /^: (.+?) has joined the area\.?$/,
   left: /^: (.+?) has left the area\.?$/,
+  passive: /^Successfully (un|de)?allocated passive skill id: ([^,]+), name: (.+)$/,
   points: /^: You have received (\d+|an?) (.*?) Skill Points?\.?$/,
   whisperFrom: /^@From (?:<[^>]*> )?(.+?): (.*)$/,
   party: /^%(?:<[^>]*> )?(.+?): (.*)$/,
@@ -165,6 +166,7 @@ function parseLine(line) {
   if ((m = RX.slain.exec(msg))) return { type: 'slain', name: m[1] };
   if ((m = RX.joined.exec(msg))) return { type: 'joined', name: m[1] };
   if ((m = RX.left.exec(msg))) return { type: 'left', name: m[1] };
+  if ((m = RX.passive.exec(msg))) return { type: 'passive', on: !m[1], id: m[2], name: m[3].trim() };
   if ((m = RX.points.exec(msg))) return { type: 'points', amount: /^an?$/.test(m[1]) ? 1 : +m[1], kind: m[2] };
   if ((m = RX.whisperFrom.exec(msg))) return { type: 'whisper', from: m[1], text: m[2] };
   if ((m = RX.party.exec(msg))) return { type: 'party', from: m[1], text: m[2] };
@@ -194,7 +196,7 @@ function startLogWatch() {
     const history = [];
     for (const line of text.split(/\r?\n/)) { const e = parseLine(line); if (e) history.push(e); }
     send('log:status', { ok: true, path: file });
-    send('log:history', history.slice(-400));
+    send('log:history', history.filter((e, i) => e.type === 'passive' || i >= history.length - 400));
   } catch (err) { send('log:status', { ok: false, path: file, error: String(err) }); return; }
 
   logState.timer = setInterval(() => {

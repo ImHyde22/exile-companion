@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { useLevel, useStore } from '../lib/store';
 import { acts, findZone, xpPenalty } from '../data';
+import pictures from '../data/generated/pictures.json';
+import { Hover } from '../components/Tooltip';
+
+const PICS = pictures as Record<string, string>;
 
 const KIND = {
-  boss: { label: 'Kill a boss', chip: '', text: 'Kill the named boss; the bonus is applied on the spot.' },
-  item: { label: 'Quest item', chip: '', text: 'A boss or zone drops a glowing quest item. Use it, or bring it to the NPC named (they have a marker over their head).' },
-  choice: { label: 'Pick one', chip: '', text: 'You choose one of several bonuses. The text says which is the safe pick.' },
-  trial: { label: 'Ascendancy', chip: 'gold', text: 'A trial that unlocks your subclass and its powerful ascendancy points.' },
+  boss: { icon: '💀', label: 'Kill a boss', chip: '', text: 'Kill the named boss; the bonus is applied on the spot.' },
+  item: { icon: '📦', label: 'Quest item', chip: '', text: 'A boss or zone drops a glowing quest item. Use it, or bring it to the NPC named (they have a marker over their head).' },
+  choice: { icon: '⚖️', label: 'Pick one', chip: '', text: 'You choose one of several bonuses. The text says which is the safe pick.' },
+  trial: { icon: '🏛️', label: 'Ascendancy', chip: 'gold', text: 'A trial that unlocks your subclass and its powerful ascendancy points.' },
 } as const;
 
 export function Campaign() {
@@ -17,45 +21,62 @@ export function Campaign() {
   const rewards = acts.flatMap((a) => a.zones.filter((z) => z.reward).map((z) => ({ act: a.name, z })));
   const key = (z: string) => `zone:${z}`;
   const rkey = (z: string) => `reward:${z}`;
+  const counts = { done: 0, visited: 0, todo: 0 };
+  for (const { z } of rewards) counts[s.checked[rkey(z.name)] ? 'done' : s.checked[key(z.name)] ? 'visited' : 'todo']++;
 
   return (
     <div>
       <h1>Campaign</h1>
-      <p className="lead">Every zone in order with what matters there. The zone you're in lights up, and zones you've entered tick themselves off.</p>
 
-      <h2>Permanent bonuses: don't skip these</h2>
-      <div className="panel" style={{ marginBottom: 12 }}>
-        <p className="small" style={{ marginTop: 0 }}>
-          Most zones only give XP and loot. These {rewards.length} spots give your character something <b>for good</b>: extra
-          passive skill points (the same points you get from levelling, so missing one means a smaller tree), <b>Spirit</b> (what
-          lets you run Heralds and other always-on buffs), resistances or life. They're easy to walk past, and the game doesn't remind you.
-        </p>
-        <div className="grid g2 small sans" style={{ gap: '4px 16px' }}>
-          {(Object.keys(KIND) as (keyof typeof KIND)[]).map((k) => (
-            <div key={k}><span className={`chip ${KIND[k].chip}`}>{KIND[k].label}</span> <span className="dim">{KIND[k].text}</span></div>
-          ))}
-        </div>
-        <p className="small dim sans" style={{ marginBottom: 0 }}>
-          Missed one? Open the world map and take a waypoint back; they stay available. Tick a box when you have one. Press P in game to see your unspent passive points.
-        </p>
+      <h2>Permanent bonuses</h2>
+      <div className="bonus-summary">
+        <span className="bs done">✓ {counts.done} done</span>
+        <span className="bs visited">👣 {counts.visited} visited, not ticked</span>
+        <span className="bs todo">○ {counts.todo} not reached</span>
+        <span className="small dim sans">Extra passive points, Spirit, life and resistances, kept for good. The game log shows which zones you've been in, not what you picked up, so tick <b>Done</b> when you have one.</span>
       </div>
-      <div className="grid g2">
+      <div className="row small sans" style={{ gap: 8, margin: '8px 0 10px' }}>
+        {(Object.keys(KIND) as (keyof typeof KIND)[]).map((k) => (
+          <span key={k} className="chip" title={KIND[k].text}>{KIND[k].icon} {KIND[k].label}</span>
+        ))}
+        <span className="faint">Hover a picture to see it bigger.</span>
+      </div>
+      <div className="bonus-grid">
         {rewards.map(({ act, z }) => {
           const done = !!s.checked[rkey(z.name)];
+          const visited = !!s.checked[key(z.name)];
+          const state = done ? 'done' : visited ? 'visited' : 'todo';
           const k = KIND[z.rkind ?? 'boss'];
+          const boss = z.pic ? PICS[`bosses:${z.pic}`] : undefined;
+          const scene = PICS[`zones:${z.name}`];
+          const img = boss ?? scene;
           return (
-            <label key={z.name + z.reward} className="panel bonus" style={{ opacity: done ? 0.5 : 1 }}>
-              <input type="checkbox" checked={done} onChange={(e) => d({ type: 'check', id: rkey(z.name), on: e.target.checked })} style={{ accentColor: '#c8a96a', marginTop: 3 }} />
-              <span>
-                <span className="reward">{z.reward}</span>
+            <div key={z.name + z.reward} className={`bonus-card ${state}`}>
+              {img ? (
+                <Hover tip={<div className="tt"><div className="tt-body pic-tip">
+                  {boss && <><img src={boss} alt="" /><div className="small sans dim">{z.pic}</div></>}
+                  {scene && <><img src={scene} alt="" /><div className="small sans dim">{z.name}</div></>}
+                </div></div>}>
+                  <img className="bonus-pic" src={img} alt="" />
+                </Hover>
+              ) : <div className="bonus-pic none">{k.icon}</div>}
+              <div className="bonus-main">
+                <div className="row between" style={{ alignItems: 'flex-start' }}>
+                  <span className="reward">{z.reward}</span>
+                  <button className={`done-btn ${state}`} onClick={() => d({ type: 'check', id: rkey(z.name), on: !done })}>
+                    {done ? '✓ Done' : visited ? 'Got it?' : 'Mark done'}
+                  </button>
+                </div>
                 <div className="row small sans" style={{ gap: 6, margin: '3px 0' }}>
-                  <span className={`chip ${k.chip}`}>{k.label}</span>
+                  <span className="chip">{k.icon} {k.label}</span>
                   <span className="hl">{z.name}</span>
                   <span className="faint">{act}{z.areaLevel ? ` · area ${z.areaLevel}` : ''}</span>
+                  {visited && !done && <span className="chip warn">👣 you've been here</span>}
                 </div>
-                {z.how && <div className="small dim">{z.how}</div>}
-              </span>
-            </label>
+                {z.needs && <div className="needs">🔑 Needs: {z.needs}</div>}
+                {!done && z.how && <div className="small dim">{z.how}</div>}
+              </div>
+            </div>
           );
         })}
       </div>

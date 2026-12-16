@@ -36,7 +36,10 @@ export interface SkillSetup {
 export interface LevelStep {
   level: number;
   title: string;
+  /** Skills added or changed at this step. Earlier skills carry over unless listed in drop. */
   setups: SkillSetup[];
+  /** Skills to remove from your bar at this step. */
+  drop?: string[];
   notes?: string[];
 }
 
@@ -147,6 +150,10 @@ export interface Zone {
   rkind?: 'boss' | 'item' | 'choice' | 'trial';
   /** Step-by-step: where to go and what to do for the reward. */
   how?: string;
+  /** Wiki name of the boss to show a picture of. */
+  pic?: string;
+  /** Something you need from elsewhere before you can get the reward. */
+  needs?: string;
   note?: string;
   optional?: boolean;
 }
@@ -158,6 +165,6 @@ export interface Act {
 }
 
 export interface LogEvent {
-  type: 'area' | 'entered' | 'level' | 'slain' | 'joined' | 'left' | 'whisper' | 'party' | 'points';
+  type: 'area' | 'entered' | 'level' | 'slain' | 'joined' | 'left' | 'whisper' | 'party' | 'points' | 'passive';
   [k: string]: unknown;
 }

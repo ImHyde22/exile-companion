@@ -80,7 +80,7 @@ export const classes: GameClass[] = [
     tips: [
       'Build Power Charges (Killing Palm, Siphoning Strike…) before a boss, then spend them on Falling Thunder.',
       'Hollow Palm Technique (keystone, ~level 16): fight unarmed and get scaling damage. Go back to a staff around level 54.',
-      'Shock makes enemies take more damage from everyone, including your Shadow friend.',
+      'Shock makes enemies take more damage from everyone in your party.',
       'Combo: hitting enemies builds it; Tempest Bell and Martial Artist nodes spend it.',
       'Keep gold for the free-ish respecs at level 10 and 16.',
       'Avoid the keystone Embrace the Night near your start: it removes all Spirit (no heralds).',
