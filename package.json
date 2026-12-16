@@ -9,10 +9,12 @@
     "build": "vite build",
     "start": "vite build && electron .",
     "typecheck": "tsc --noEmit",
-    "dist": "vite build && electron-builder --win portable",
+    "dist": "vite build && electron-builder --win nsis",
     "data": "node scripts/fetch-data.mjs",
     "check": "node scripts/check-names.mjs && tsc --noEmit && npm run audit",
-    "audit": "npx --yes tsx scripts/audit-builds.ts"
+    "audit": "npx --yes tsx scripts/audit-builds.ts",
+    "dist:portable": "vite build && electron-builder --win portable",
+    "icon": "python scripts/make-icon.py"
   },
   "type": "commonjs",
   "devDependencies": {
@@ -45,12 +47,27 @@
       "package.json"
     ],
     "win": {
-      "target": "portable"
+      "target": "nsis",
+      "icon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "ExileCompanion.exe"
+      "artifactName": "ExileCompanion-Portable.exe"
     },
-    "npmRebuild": false
+    "npmRebuild": false,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Exile Companion",
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "ExileCompanion-Setup.exe"
+    }
   },
   "author": "Exile Companion"
 }

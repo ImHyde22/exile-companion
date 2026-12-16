@@ -46,6 +46,7 @@ function createWindow() {
     minHeight: 480,
     frame: false,
     backgroundColor: '#0b0907',
+    icon: path.join(__dirname, 'icon.png'),
     show: false,
     skipTaskbar: false,
     title: 'Exile Companion',
