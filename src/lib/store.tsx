@@ -35,11 +35,13 @@ export interface State {
   search: string;
   /** Passive nodes allocated, per character, read from the log ("Successfully allocated passive skill"). */
   passives: Record<string, string[]>;
+  /** The game's build number, from the log line the client writes at startup. */
+  gameBuild: number;
   /** Gems you've ticked as "I have this", per character. The game log doesn't record gems, so this is manual. */
   owned: Record<string, string[]>;
 }
 
-const persisted = ['classId', 'buildId', 'manualLevel', 'me', 'checked', 'tab', 'passives', 'owned'] as const;
+const persisted = ['classId', 'buildId', 'manualLevel', 'me', 'checked', 'tab', 'passives', 'owned', 'gameBuild'] as const;
 const LS_KEY = 'exile-companion:v1';
 
 function initial(): State {
@@ -64,6 +66,7 @@ function initial(): State {
     clickThrough: false,
     search: '',
     passives: {},
+    gameBuild: 0,
     owned: {},
   };
   try {
@@ -134,6 +137,8 @@ function reducer(s: State, a: Action): State {
         case 'entered':
           // [SCENE] Set Source also fires for the world map and panels, so only use it when the area id is unknown.
           return areaInfo(s.areaId) || s.zone === e.zone ? s : { ...s, zone: e.zone };
+        case 'build':
+          return { ...s, gameBuild: e.rev as number };
         case 'passive': {
           const k = charKey(s);
           const cur = new Set(s.passives[k] ?? []);

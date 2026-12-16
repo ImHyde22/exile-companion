@@ -247,13 +247,14 @@ const iceStorm: Build = {
       level: 31,
       title: 'Hand of Chayula + Herald of Thunder',
       setups: [
-        { skill: 'Hand of Chayula', supports: ['Freezing Mark', 'Elemental Weakness'] },
+        { skill: 'Hand of Chayula', supports: ['Freezing Mark', 'Elemental Weakness'], note: 'Meta gem: Freezing Mark moves here from Pounce.' },
+        { skill: 'Pounce', supports: [], note: 'Keep for mobility; its Freezing Mark now sits in Hand of Chayula.' },
         { skill: 'Herald of Thunder', supports: [] },
       ],
     },
     {
       level: 41,
-      title: 'Shattering Palm becomes your clear',
+      title: 'Shattering Palm becomes your clear', drop: ['Glacial Cascade', 'Frozen Locus', 'Wave of Frost'],
       setups: [{ skill: 'Shattering Palm', supports: ['Magnified Area II', 'Ancestral Call II', 'Rage III'] }],
     },
     {

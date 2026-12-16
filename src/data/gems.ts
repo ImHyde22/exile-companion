@@ -109,6 +109,7 @@ export const gems: Gem[] = [...(raw as RawGem[]), ...GRANTED]
       (c) => g.groups?.some((x) => CLASS_GROUPS[c].includes(x)) || ALSO[c].includes(g.name),
     );
     // Ascendancy-granted skills have no gem art in the game files; use the wiki's skill icon when there is one.
-    const icon = PICS[`skills:${g.name}`] ?? g.icon;
+    // Ascendancy skills: the real skill icon from poe2db (lower-case key), else the wiki's, else the export's.
+    const icon = PICS[`skills:${g.name.toLowerCase()}`] ?? PICS[`skills:${g.name}`] ?? g.icon;
     return { ...g, icon, classes, tip: TIPS[g.name] };
   });

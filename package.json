@@ -49,6 +49,8 @@
     },
     "portable": {
       "artifactName": "ExileCompanion.exe"
-    }
-  }
+    },
+    "npmRebuild": false
+  },
+  "author": "Exile Companion"
 }

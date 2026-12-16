@@ -24,6 +24,12 @@ for (const b of [...shadowBuilds, ...monkBuilds]) {
     (st.drop ?? []).forEach((g) => gems.add(g));
   }
   for (const su of b.endgame) [su.skill, ...su.supports].forEach((g) => gems.add(g));
+  // A skill in a support slot (or a support used as a skill) is a data mistake.
+  for (const su of [...b.leveling.flatMap((st) => st.setups), ...b.endgame]) {
+    if (findGem(su.skill)?.kind === 'support') issues.push(`support used as a skill: ${su.skill}`);
+    // Meta gems (Hand of Chayula, Pounce, Cast on …) hold skills such as Marks and Curses: those are allowed.
+    if (findGem(su.skill)?.kind !== 'meta') for (const s of su.supports) { const k = findGem(s)?.kind; if (k && k !== 'support') issues.push(`${k} gem in a support slot: ${su.skill} → ${s}`); }
+  }
   for (const g of gems) {
     const x = findGem(g);
     if (!x) issues.push(`gem not found: ${g}`);

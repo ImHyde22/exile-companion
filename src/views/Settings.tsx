@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { bridge, type Settings } from '../lib/bridge';
 import { useStore } from '../lib/store';
+import { DataAge } from '../components/DataAge';
 import { meta } from '../data';
 
 export function SettingsView() {
@@ -65,6 +66,7 @@ export function SettingsView() {
       <h2>Data</h2>
       <div className="panel small">
         <p>Builds and game data: <span className="hl">{meta.patch}</span>, checked {meta.checked}.</p>
+        <DataAge always />
         <ul className="bul">{meta.notes.map((x) => <li key={x}>{x}</li>)}</ul>
         <button className="btn sm ghost" onClick={() => { if (confirm('Clear ticked zones and bonuses?')) d({ type: 'set', patch: { checked: {} } }); }}>Reset campaign checklist</button>
       </div>

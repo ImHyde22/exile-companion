@@ -207,6 +207,8 @@ const SLOT_BASES = {
   }
 }
 
+const unescapeHtml = (s) => s.replace(/&#0?39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+
 // ------------------------------------------------------------------ wiki pictures: bosses, zones, ascendancy-granted skills
 // The wiki names files predictably: "<Boss>.jpg", "<Zone> area screenshot.jpg", "<Skill> skill icon.png".
 const WIKI_BOSSES = ['Beira of the Rotten Pack', 'The Crowbell', 'The King in the Mists', 'Candlemass, the Living Rite', 'Kabala, Constrictor Queen',
@@ -253,8 +255,7 @@ const pictures = {};
     iconJobs.push({ url, file: path.join(ROOT, 'public', rel) });
   }
   // Gems with no art in the game export or on the wiki: take poe2db's picture (for ascendancy skills, the node that grants it).
-  const DB_GEM_ART = { "Vorana's Siege": "Vorana's_Siege", 'Release Toxins': 'Release_Toxins', 'Shrapnel Trap': 'Shrapnel_Trap',
-    'Into the Shadows': 'Into_the_Shadows', 'Herald of Chayula': 'Herald_of_the_Dreamer' };
+  const DB_GEM_ART = { "Vorana's Siege": "Vorana's_Siege", 'Release Toxins': 'Release_Toxins', 'Shrapnel Trap': 'Shrapnel_Trap' };
   const artFile = path.join(CACHE, 'poe2db-gem-art.json');
   const art = fs.existsSync(artFile) ? JSON.parse(fs.readFileSync(artFile, 'utf8')) : {};
   for (const [gem, page] of Object.entries(DB_GEM_ART)) {
@@ -273,6 +274,31 @@ const pictures = {};
     iconJobs.push({ url: art[gem], file: path.join(ROOT, 'public', rel) });
   }
   fs.writeFileSync(artFile, JSON.stringify(art));
+  // Ascendancy-granted skills: each ascendancy page on poe2db shows the skill's icon right before "Grants Skill: X".
+  // Keyed lower-case ("skills:into the shadows") because poe2db capitalises some names differently.
+  const ASC_PAGES = ['Assassin', 'Infiltrator', 'Witchhunter', 'Acolyte_of_Chayula', 'Invoker', 'Martial_Artist'];
+  const ascFile = path.join(CACHE, 'poe2db-granted-art.json');
+  let granted = fs.existsSync(ascFile) && Date.now() - fs.statSync(ascFile).mtimeMs < 7 * 24 * 3600e3 ? JSON.parse(fs.readFileSync(ascFile, 'utf8')) : null;
+  if (!granted) {
+    granted = {};
+    for (const pg of ASC_PAGES) {
+      try {
+        const html = await (await fetch('https://poe2db.tw/us/' + pg, { headers: { 'User-Agent': 'Mozilla/5.0' } })).text();
+        for (const m of html.matchAll(/Grants Skill:\s*(?:<[^>]+>\s*)*([^<]+)/g)) {
+          const name = unescapeHtml(m[1]).trim().toLowerCase();
+          const icons = [...html.slice(Math.max(0, m.index - 3000), m.index).matchAll(/src="([^"]+\/SkillIcons\/[^"/]+\.webp)"/g)];
+          if (icons.length && !granted[name]) granted[name] = icons[icons.length - 1][1];
+        }
+      } catch {}
+    }
+    fs.writeFileSync(ascFile, JSON.stringify(granted));
+  }
+  for (const [name, url] of Object.entries(granted)) {
+    const rel = `icons/skills/granted-${slug(name)}.webp`;
+    pictures[`skills:${name}`] = rel;
+    fs.mkdirSync(path.join(ICONS, 'skills'), { recursive: true });
+    iconJobs.push({ url, file: path.join(ROOT, 'public', rel) });
+  }
   console.log(`wiki pictures: ${Object.keys(pictures).length} of ${WIKI_BOSSES.length + WIKI_ZONES.length + WIKI_SKILLS.length}`);
 }
 
@@ -282,9 +308,10 @@ const passives = {};
 {
   const BUILDS = path.join(ROOT, 'src', 'data', 'builds');
   const names = new Set();
-  for (const f of fs.readdirSync(BUILDS)) {
-    const src = fs.readFileSync(path.join(BUILDS, f), 'utf8');
-    for (const m of src.matchAll(/name: '((?:[^'\\]|\\.)+)'/g)) names.add(m[1].replace(/\\'/g, "'").replace(/\s*\(.*\)$/, ''));
+  // Build files plus the class file (every ascendancy node), so the Ascendancy tab gets icons too.
+  for (const file of [...fs.readdirSync(BUILDS).map((f) => path.join(BUILDS, f)), path.join(ROOT, 'src', 'data', 'classes.ts')]) {
+    const src = fs.readFileSync(file, 'utf8');
+    for (const m of src.matchAll(/name: (?:'((?:[^'\\]|\\.)+)'|"([^"]+)")/g)) names.add((m[1] ?? m[2]).replace(/\\'/g, "'").replace(/\s*\(.*\)$/, ''));
   }
   const pFile = path.join(CACHE, 'wiki-passives.json');
   let rows = [];
@@ -317,6 +344,7 @@ const passives = {};
     .replace(/&lt;[^&]*&gt;|<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").split('\n').map((x) => x.trim()).filter(Boolean);
   fs.mkdirSync(path.join(ICONS, 'passives'), { recursive: true });
   for (const r of rows) {
+    r.name = r.name.replace(/&#0?39;/g, "'").replace(/&amp;/g, '&');
     if (passives[r.name] && passives[r.name].stats.length) continue; // first (usually the main tree) wins
     const rel = r.icon_url ? `icons/passives/${slug(r.icon.replace(/^File:/, '').replace(/\.\w+$/, ''))}.png` : undefined;
     if (rel) iconJobs.push({ url: r.icon_url, file: path.join(ROOT, 'public', rel) });
@@ -333,7 +361,7 @@ const passives = {};
       const html = r.ok ? await r.text() : '';
       const desc = html.match(/og:description" content="([^"]*)/)?.[1];
       const img = html.match(/og:image" content="(Art\/2DArt\/SkillIcons\/passives\/[^"]+)\.png/)?.[1];
-      db[n] = desc && /PassiveSkillsHash/.test(html) ? { desc: unescape(desc), img } : null;
+      db[n] = (desc || img) && /PassiveSkillsHash/.test(html) ? { desc: unescape(desc ?? ''), img } : null;
     } catch { db[n] = null; }
   }
   fs.writeFileSync(dbFile, JSON.stringify(db));

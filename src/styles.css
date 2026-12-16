@@ -441,3 +441,11 @@ table.t tr:hover td { background: #17120d; }
 .setup-tag.changed { color: #dfe6ff; background: #3a4a7a; }
 .drop-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--sans); font-size: 12.5px; color: #e0a080; margin: 4px 0 8px; padding: 5px 9px; border: 1px dashed #6a4030; border-radius: 4px; background: rgba(200,100,60,.06); }
 .drop-line .gemref .gem-name { text-decoration: line-through; text-decoration-color: rgba(224,160,128,.6); }
+.asc-node { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; margin-bottom: 8px; }
+.asc-node .p-ico { width: 30px; height: 30px; }
+.p-ico.small { border-width: 1px; border-color: #3a3024; }
+.meta-hint { font-family: var(--sans); font-size: 11px; color: var(--faint); align-self: center; }
+.data-age { margin-top: 8px; padding: 7px 10px; border: 1px solid #7a5a22; background: rgba(224,176,80,.08); color: #e8c060; border-radius: 4px; font-family: var(--sans); font-size: 12.5px; }
+/* the Done button sits in its own column, always top-right, however long the reward text is */
+.bonus-top { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
+.bonus-top .done-btn { white-space: nowrap; min-width: 84px; text-align: center; }

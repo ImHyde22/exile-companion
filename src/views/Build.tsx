@@ -4,6 +4,15 @@ import type { Build } from '../lib/types';
 import passiveData from '../data/generated/passives.json';
 
 const PASSIVES = passiveData as Record<string, { stats: string[]; icon?: string; kind: string }>;
+/** Passive data by name; "(…)" notes after a name are ignored. */
+export const passiveInfo = (name: string) => PASSIVES[name] ?? PASSIVES[name.replace(/\s*\(.*\)$/, '')];
+
+/** The node's in-game icon, framed by type; a symbol when there is no art (search hints, small nodes). */
+export function PassiveIcon({ name, kind }: { name: string; kind: string }) {
+  const icon = passiveInfo(name)?.icon;
+  if (icon) return <img className={`p-ico ${kind}`} src={icon} alt="" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />;
+  return <span className={`p-ico none ${kind}`}>{/^Search the tree/i.test(name) ? '🔍' : kind === 'keystone' ? '◆' : kind === 'ascendancy' ? '✦' : '●'}</span>;
+}
 import { AscBadge, ascColor } from '../components/Asc';
 import { activeBuild, buildsFor, classes } from '../data';
 import { GemLegend, Setup, Stars } from '../components/Setup';
@@ -132,14 +141,22 @@ export function BuildView() {
       {sub === 'ascendancy' && (
         <div>
           <h3>{build.ascendancy}: pick in this order</h3>
-          <table className="t" style={{ marginTop: 8 }}>
-            <thead><tr><th>Trial</th><th>Node</th><th>What it does</th></tr></thead>
-            <tbody>
-              {build.ascendancyOrder.map((a, i) => (
-                <tr key={i}><td className="faint small sans" style={{ whiteSpace: 'nowrap' }}>{a.lab}</td><td className="hl">{a.name}</td><td className="small mod" style={{ color: 'var(--c-mod)' }}>{a.effect}</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="passive-list" style={{ marginTop: 8 }}>
+            {build.ascendancyOrder.map((a, i) => {
+              const d = passiveInfo(a.name);
+              return (
+                <div key={i} className="passive ascendancy">
+                  <PassiveIcon name={a.name} kind="ascendancy" />
+                  <span>
+                    <span className="p-name">{i + 1}. {a.name}</span>
+                    <span className="faint small sans"> · {a.lab}</span>
+                    {d?.stats.length ? <div className="p-stats">{d.stats.map((x) => <div key={x}>{x}</div>)}</div> : null}
+                    <div className="p-why">💡 {a.effect}</div>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
           <h2>All {cls.name} ascendancies</h2>
           <div className="grid g2">
             {cls.ascendancies.map((a) => (
@@ -150,9 +167,12 @@ export function BuildView() {
                   <summary className="small dim sans" style={{ cursor: 'pointer' }}>All nodes ({a.nodes.length})</summary>
                   <ul className="clean" style={{ marginTop: 6 }}>
                     {a.nodes.map((n) => (
-                      <li key={n.name} style={{ marginBottom: 6 }}>
-                        <span className={n.notable ? 'hl' : ''}>{n.name}</span>
-                        <div className="small" style={{ color: 'var(--c-mod)' }}>{n.effect}</div>
+                      <li key={n.name} className="asc-node">
+                        <PassiveIcon name={n.name} kind={n.notable ? 'ascendancy' : 'small'} />
+                        <span>
+                          <span className={n.notable ? 'hl' : ''}>{n.name}</span>
+                          <div className="small" style={{ color: 'var(--c-mod)' }}>{n.effect}</div>
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -171,7 +191,7 @@ export function BuildView() {
  *  Icon and effect text come from the wiki (or poe2db for 1.0 nodes the wiki lacks). */
 export function PassiveList({ build, compact = false }: { build: Build; compact?: boolean }) {
   const { passives } = useMine();
-  const info = (name: string) => PASSIVES[name] ?? PASSIVES[name.replace(/\s*\(.*\)$/, '')];
+  const info = passiveInfo;
   const taken = (name: string) => passives.has(name.toLowerCase()) || passives.has(name.replace(/\s*\(.*\)$/, '').toLowerCase());
   const rows = build.passives.map((p) => ({ p, ok: taken(p.name), search: /^Search the tree/i.test(p.name) }));
   const shown = compact ? rows.filter((r) => !r.ok).slice(0, 6) : rows;
@@ -182,9 +202,7 @@ export function PassiveList({ build, compact = false }: { build: Build; compact?
       <div className="passive-list">
         {shown.map(({ p, ok, search }, i) => (
           <div key={i} className={`passive ${ok ? 'ok' : ''} ${p.kind}`}>
-            {info?.(p.name)?.icon
-              ? <img className={`p-ico ${p.kind}`} src={info(p.name)!.icon} alt="" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
-              : <span className={`p-ico none ${p.kind}`}>{search ? '🔍' : p.kind === 'keystone' ? '◆' : p.kind === 'ascendancy' ? '✦' : '●'}</span>}
+            <PassiveIcon name={p.name} kind={p.kind} />
             <span>
               <span className="p-name">{ok && '✓ '}{p.name}</span>
               <span className={`chip ${p.kind === 'keystone' ? 'gold' : ''}`} style={{ marginLeft: 8 }}>{p.kind}</span>

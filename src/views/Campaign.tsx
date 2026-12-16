@@ -61,7 +61,7 @@ export function Campaign() {
                 </Hover>
               ) : <div className="bonus-pic none">{k.icon}</div>}
               <div className="bonus-main">
-                <div className="row between" style={{ alignItems: 'flex-start' }}>
+                <div className="bonus-top">
                   <span className="reward">{z.reward}</span>
                   <button className={`done-btn ${state}`} onClick={() => d({ type: 'check', id: rkey(z.name), on: !done })}>
                     {done ? '✓ Done' : visited ? 'Got it?' : 'Mark done'}

@@ -165,6 +165,6 @@ export interface Act {
 }
 
 export interface LogEvent {
-  type: 'area' | 'entered' | 'level' | 'slain' | 'joined' | 'left' | 'whisper' | 'party' | 'points' | 'passive';
+  type: 'area' | 'entered' | 'level' | 'slain' | 'joined' | 'left' | 'whisper' | 'party' | 'points' | 'passive' | 'build';
   [k: string]: unknown;
 }

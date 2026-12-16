@@ -255,15 +255,6 @@
   "icon": "icons/passives/colddamage-passive-skill-icon.png",
   "kind": "notable"
  },
- "Way of the Mountain": {
-  "stats": [
-   "100% Surpassing chance per enemy Power to gain",
-   "Mountain's Teachings on Immobilising an enemy if",
-   "you have the Way of the Mountain Ascendancy Passive Skill"
-  ],
-  "icon": "icons/passives/martialartistcoveredinstone-martialartist-passive-skill-icon.png",
-  "kind": "notable"
- },
  "Way of the Stonefist": {
   "stats": [
    "Gloves you equip have their Base Type transformed to Fists of Stone while equipped, and",
@@ -286,6 +277,14 @@
    "10% chance to Blind Enemies on Hit with Attacks"
   ],
   "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Chayula's Gift": {
+  "stats": [
+   "Chaos Resistance is doubled",
+   "+10% to Maximum Chaos Resistance"
+  ],
+  "icon": "icons/passives/acolyteofchayulaextrachaosresistance-acolyteofchayula-passive-skill-icon.png",
   "kind": "notable"
  },
  "Clever Construction": {
@@ -326,14 +325,6 @@
   "icon": "icons/passives/storm-weaver-passive-skill-icon.png",
   "kind": "notable"
  },
- "Event Horizon": {
-  "stats": [
-   "53% increased Chaos Damage",
-   "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
-  ],
-  "icon": "icons/passives/chaosdamagenode-passive-skill-icon.png",
-  "kind": "notable"
- },
  "Flow State": {
   "stats": [
    "5% increased Skill Speed",
@@ -362,14 +353,6 @@
   "icon": "icons/passives/attackspeedbow-passive-skill-icon.png",
   "kind": "notable"
  },
- "Remnant Attraction": {
-  "stats": [
-   "Remnants can be collected from 50% further away",
-   "10% chance to create an additional Remnant"
-  ],
-  "icon": "icons/passives/remnantnotable-passive-skill-icon.png",
-  "kind": "notable"
- },
  "Stacking Toxins": {
   "stats": [
    "Targets can be affected by +1 of your Poisons at the same time",
@@ -385,21 +368,20 @@
   "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
   "kind": "notable"
  },
- "The Soul Meridian": {
-  "stats": [
-   "8% faster start of Energy Shield Recharge",
-   "Gain Deflection Rating equal to 8% of Evasion Rating",
-   "10% increased Mana Cost Efficiency",
-   "10% increased Reservation Efficiency of Minion Skills"
-  ],
-  "icon": "icons/passives/energyshieldrechargedeflect.webp",
-  "kind": "notable"
- },
  "Waking Dream": {
   "stats": [
    "Grants Skill: Into the Breach"
   ],
   "icon": "icons/passives/acolyteofchayulabreachwalk-acolyteofchayula-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Way of the Mountain": {
+  "stats": [
+   "100% Surpassing chance per enemy Power to gain",
+   "Mountain's Teachings on Immobilising an enemy if",
+   "you have the Way of the Mountain Ascendancy Passive Skill"
+  ],
+  "icon": "icons/passives/martialartistcoveredinstone-martialartist-passive-skill-icon.png",
   "kind": "notable"
  },
  "Chakra of Thought": {
@@ -416,6 +398,14 @@
    "5% increased Skill Speed"
   ],
   "icon": "icons/passives/lightningdamagenode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Event Horizon": {
+  "stats": [
+   "53% increased Chaos Damage",
+   "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+  ],
+  "icon": "icons/passives/chaosdamagenode-passive-skill-icon.png",
   "kind": "notable"
  },
  "Immaterial": {
@@ -480,6 +470,14 @@
   "icon": "icons/passives/evasionnode-passive-skill-icon.png",
   "kind": "notable"
  },
+ "Remnant Attraction": {
+  "stats": [
+   "Remnants can be collected from 50% further away",
+   "10% chance to create an additional Remnant"
+  ],
+  "icon": "icons/passives/remnantnotable-passive-skill-icon.png",
+  "kind": "notable"
+ },
  "Shatter Palm": {
   "stats": [
    "30% increased Stun Buildup",
@@ -522,6 +520,63 @@
   "icon": "icons/passives/curseeffectnode-passive-skill-icon.png",
   "kind": "notable"
  },
+ "The Soul Meridian": {
+  "stats": [
+   "8% faster start of Energy Shield Recharge",
+   "Gain Deflection Rating equal to 8% of Evasion Rating",
+   "10% increased Mana Cost Efficiency",
+   "10% increased Reservation Efficiency of Minion Skills"
+  ],
+  "icon": "icons/passives/energyshieldrechargedeflect.webp",
+  "kind": "notable"
+ },
+ "Assassin": {
+  "stats": [],
+  "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "ascendancy"
+ },
+ "Blind Effect": {
+  "stats": [
+   "10% increased Blind Effect"
+  ],
+  "icon": "icons/passives/evasionnode-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Darkness": {
+  "stats": [
+   "10% increased maximum Darkness"
+  ],
+  "icon": "icons/passives/acolyteofchayulanode-acolyteofchayula-passive-skill-icon.png",
+  "kind": "ascendancy"
+ },
+ "Detonator Area": {
+  "stats": [
+   "Detonator skills have 8% increased Area of Effect"
+  ],
+  "icon": "icons/passives/areadmgnode-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Hazard Damage": {
+  "stats": [
+   "16% increased Hazard Damage"
+  ],
+  "icon": "icons/passives/trapsmax-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Mark Effect": {
+  "stats": [
+   "10% increased Effect of your Mark Skills"
+  ],
+  "icon": "icons/passives/marknode-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Marked for Death": {
+  "stats": [
+   "Culling Strike against Enemies you Mark"
+  ],
+  "icon": "icons/passives/marknode-passive-skill-icon.png",
+  "kind": "notable"
+ },
  "Material Solidification": {
   "stats": [
    "Gain 8% of Damage as Extra Physical Damage",
@@ -537,6 +592,209 @@
    "3% increased Movement Speed while you have Energy Shield"
   ],
   "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "...and I Shall Rage": {
+  "stats": [
+   "Grants Skill: Unbound Avatar"
+  ],
+  "icon": "icons/passives/invokerunboundavatar-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "...and Protect me from Harm": {
+  "stats": [
+   "35% less Evasion Rating",
+   "Physical Damage Reduction from Armour is based on your combined Armour and Evasion Rating"
+  ],
+  "icon": "icons/passives/invokerevasiongrantsphysicaldamagereduction-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "...and Scatter Them to the Winds": {
+  "stats": [
+   "Grants Skill: Elemental Expression",
+   "Trigger Elemental Expression on Melee Critical Hit"
+  ],
+  "icon": "icons/passives/invokerwildstrike-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Acolyte of Chayula": {
+  "stats": [],
+  "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "ascendancy"
+ },
+ "Area of Effect": {
+  "stats": [
+   "4% increased Area of Effect"
+  ],
+  "icon": "icons/passives/vaaloffensive-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Attack Speed": {
+  "stats": [
+   "2% increased Attack Speed",
+   "5% increased Cost Efficiency"
+  ],
+  "icon": "icons/passives/attackspeed-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Attributes": {
+  "stats": [
+   "+5 to all Attributes"
+  ],
+  "icon": "icons/passives/martialartistnode-martialartist-passive-skill-icon.png",
+  "kind": "ascendancy"
+ },
+ "Chaos Damage": {
+  "stats": [
+   "10% increased Chaos Damage"
+  ],
+  "icon": "icons/passives/chaosdamage2-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Chaos Resistance": {
+  "stats": [
+   "+5% to Chaos Resistance"
+  ],
+  "icon": "icons/passives/chaosdamage2-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Critical Damage": {
+  "stats": [
+   "15% increased Critical Damage Bonus"
+  ],
+  "icon": "icons/passives/criticalstrikechance-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Damage as Chaos": {
+  "stats": [
+   "Gain 4% of Damage as Extra Chaos Damage"
+  ],
+  "icon": "icons/passives/acolyteofchayulanode-acolyteofchayula-passive-skill-icon.png",
+  "kind": "ascendancy"
+ },
+ "Elemental Damage": {
+  "stats": [
+   "10% increased Elemental Damage"
+  ],
+  "icon": "icons/passives/elementaldamage-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Evasion and Energy Shield": {
+  "stats": [
+   "+30 to Evasion Rating",
+   "+15 to maximum Energy Shield"
+  ],
+  "icon": "icons/passives/evasionandenergyshieldnode-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Faith is a Choice": {
+  "stats": [
+   "Grants Skill: Meditate"
+  ],
+  "icon": "icons/passives/invokergrantsmeditate-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Grasp of the Void": {
+  "stats": [
+   "Grants Skill: Void Illusion"
+  ],
+  "icon": "icons/passives/acolyteofchayulaextrachaosdamageperdarkness-acolyteofchayula-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Hollow Form Technique": {
+  "stats": [
+   "Grants Skill: Hollow Form"
+  ],
+  "icon": "icons/passives/martialartistmantraofillusions-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Hollow Resonance Technique": {
+  "stats": [
+   "Grants Skill: Hollow Resonance"
+  ],
+  "icon": "icons/passives/martialartistcarrysoectralbell-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "I am the Blizzard...": {
+  "stats": [
+   "On Freezing Enemies create Chilled Ground",
+   "Gain 10% of Damage as Extra Cold Damage"
+  ],
+  "icon": "icons/passives/invokerchillchancebasedondamage-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "I am the Thunder...": {
+  "stats": [
+   "25% chance on Shocking Enemies to created Shocked Ground",
+   "Gain 10% of Damage as Extra Lightning Damage"
+  ],
+  "icon": "icons/passives/invokershockmagnitude-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Lead me through Grace...": {
+  "stats": [
+   "Cannot gain Spirit from Equipment",
+   "+1 to Spirit for every 20 Evasion Rating on Equipped Body Armour",
+   "+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour"
+  ],
+  "icon": "icons/passives/invokerevasionenergyshieldgrantsspirit-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Leech": {
+  "stats": [
+   "11% increased amount of Life Leeched",
+   "11% increased amount of Mana Leeched"
+  ],
+  "icon": "icons/passives/acolyteofchayulanode-acolyteofchayula-passive-skill-icon.png",
+  "kind": "ascendancy"
+ },
+ "Martial Adept": {
+  "stats": [
+   "When you gain Combo, gain an additional Combo",
+   "-0.2 seconds to current Energy Shield Recharge delay per Combo expended when using Skills"
+  ],
+  "icon": "icons/passives/martialartistadditionalcombohit-martialartist-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Martial Artist": {
+  "stats": [],
+  "icon": "icons/passives/damage-passive-skill-icon.png",
+  "kind": "ascendancy"
+ },
+ "Sap of Nightmares": {
+  "stats": [
+   "Leech recovers based on Chaos Damage as well as Physical Damage"
+  ],
+  "icon": "icons/passives/acolyteofchayulaextrachaosdamage-acolyteofchayula-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Skill Speed": {
+  "stats": [
+   "3% increased Skill Speed"
+  ],
+  "icon": "icons/passives/attackspeed-passive-skill-icon.png",
+  "kind": "small"
+ },
+ "Sunder my Enemies...": {
+  "stats": [
+   "Critical Hits ignore non-negative Enemy Monster Elemental Resistances"
+  ],
+  "icon": "icons/passives/invokercriticalstrikesignoreresistances-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "The Soul Springs Eternal": {
+  "stats": [
+   "Meta Skills gain 35% more Energy",
+   "Meta Skills have 50% increased Reservation Efficiency"
+  ],
+  "icon": "icons/passives/invokerenergydoubled-invoker-passive-skill-icon.png",
+  "kind": "notable"
+ },
+ "Unravelling": {
+  "stats": [
+   "Grants Unravelling"
+  ],
+  "icon": "icons/passives/acolyteofchayulaunravelling-acolyteofchayula-passive-skill-icon.png",
   "kind": "notable"
  },
  "Herald of the Dreamer": {
@@ -590,6 +848,12 @@
    "30% increased Cooldown Recovery Rate"
   ],
   "icon": "icons/passives/inflitratorexpertplanning.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "The Grand Heist": {
+  "stats": [],
+  "icon": "icons/passives/inflitratorultimateheist.webp",
   "kind": "notable",
   "source": "poe2db"
  },
@@ -799,6 +1063,132 @@
    "50% increased Damage with Hits against Rare and Unique Enemies"
   ],
   "icon": "icons/passives/dexterityattackdamagenode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Target: The Lord's Labyrinth": {
+  "stats": [
+   "Grants Skill: Dart Traps",
+   "You secretly entered the Lord's Labyrinth, taking its defences for your own:",
+   "• Trigger Dart Traps when one of your Hazards detonate"
+  ],
+  "icon": "icons/passives/inflitratortargetlabyrinth.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Reaper's Touch": {
+  "stats": [
+   "You can have up to 100 Reaper's Touch.",
+   "You lose 1 Reaper's Touch if able when Hitting a Normal or Magic target to give that Hit Culling Strike and infinite Culling Strike threshold.",
+   "All Reaper's Touch is lost if you go 10 seconds without gaining any."
+  ],
+  "icon": "icons/passives/assassinthereaper.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Target: Maligaro's Workshop": {
+  "stats": [
+   "You discovered Maligaro's Workshop and stole the Black Venom, granting:",
+   "• Impales inflicted are Spectral",
+   "• Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"
+  ],
+  "icon": "icons/passives/inflitratortargetthaumaturgelaboratory.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Infiltrator": {
+  "stats": [],
+  "icon": "icons/passives/damage.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Perfect Crime": {
+  "stats": [
+   "Grants Skill: Scapegoat",
+   "20% of Damage from Hits is taken from your nearest Shade's Life before you"
+  ],
+  "icon": "icons/passives/inflitratorperfectcrime.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Target: Cadigan's Forge": {
+  "stats": [
+   "Grants Skill: Fragments Of The Past",
+   "• +1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
+   "• +2 to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour",
+   "• Chosen Skill has 100% increased Runic Ward Cost Efficiency and no Reservation"
+  ],
+  "icon": "icons/passives/inflitratortargetrunefatherforge.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Impale Magnitude": {
+  "stats": [
+   "12% increased Impale Magnitude"
+  ],
+  "icon": "icons/passives/dexterityimpalenode1.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Runic Ward": {
+  "stats": [
+   "Runic Ward is a last line of protection, absorbing fatal damage instead of your Life. If you take damage that would cause your Life to reach 0 while you have Runic Ward, you will drop to 1 Life and your Runic Ward will take the remaining damage. You will still die if you do not have enough Runic Ward to absorb the remaining damage. Runic Ward does not protect against Life loss that is not caused by taking damage.",
+   "Runic Ward constantly regenerates at a default rate of 5% per second.",
+   "Monsters can also have Runic Ward. While a monster has Runic Ward, it cannot be Culled."
+  ],
+  "icon": "icons/passives/inflitratornode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Shade Life": {
+  "stats": [
+   "Shades have 20% increased maximum Life"
+  ],
+  "icon": "icons/passives/inflitratornode.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Lethal Venom": {
+  "stats": [
+   "Poisons you inflict deal Damage 30% faster",
+   "Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison",
+   "Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds"
+  ],
+  "icon": "icons/passives/assassintheviper.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Prospero's Blade": {
+  "stats": [
+   "Unlocks: Soul ContractsUnique Bosses drop Prospero's Coins when slainYou can equip up to 2 Prospero's Coins"
+  ],
+  "icon": "icons/passives/assassinassassinationcontracts.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "First Blood": {
+  "stats": [
+   "Supports Attacks that Hit. Supported Skills are far more likely to inflict Bleeding on Hitting full Life targets."
+  ],
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Order of the Keepers": {
+  "stats": [
+   "Grants Skill: Keeper of the Flame"
+  ],
+  "icon": "icons/passives/acolyteofchayulamanaleechinstant.webp",
+  "kind": "notable",
+  "source": "poe2db"
+ },
+ "Shared Teachings": {
+  "stats": [
+   "Grants Skill: Dreamer's Path",
+   "You and your Keeper of the Flame Melee Hits grant the other Flame Training",
+   "chayulas teachings % damage to gain as chaos [4]",
+   "maximum chayulas teachings [5]"
+  ],
+  "icon": "icons/passives/acolyteofchayulamanaleechenergyshield.webp",
   "kind": "notable",
   "source": "poe2db"
  }

@@ -141,6 +141,7 @@ function findLog() {
 // System lines are anchored on "] : " right after the prefix so chat text can't fake them.
 const PREFIX = /^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d \d+ \S+ \[\w+ Client \d+\] (.*)$/;
 const RX = {
+  build: /^\[ENGINE\] Build Revision: (\d+)/,
   generating: /^Generating level (\d+) area "([^"]+)"/,
   scene: /^\[SCENE\] Set Source \[(.+)\]$/,
   level: /^: (.+?) \(([^)]+)\) is now level (\d+)$/,
@@ -157,6 +158,7 @@ function parseLine(line) {
   if (!p) return null;
   const msg = p[1];
   let m;
+  if ((m = RX.build.exec(msg))) return { type: 'build', rev: +m[1] };
   if ((m = RX.generating.exec(msg))) return { type: 'area', areaLevel: +m[1], areaId: m[2].replace(/^C_/, '') };
   if ((m = RX.scene.exec(msg))) {
     if (/^\((null|unknown)\)$|^Atlas$|^Act \d+$/.test(m[1])) return null; // panels, world map, logout
@@ -184,6 +186,24 @@ function readTail(file, maxBytes) {
   fs.closeSync(fd);
   return { text: buf.toString('utf8'), size: st.size };
 }
+/** Passive allocation events from the first `end` bytes of the log, read in 8 MB chunks (only lines mentioning passives are parsed). */
+function olderPassives(file, end) {
+  const out = [];
+  if (!end) return out;
+  const fd = fs.openSync(file, 'r');
+  const CHUNK = 8 * 1024 * 1024;
+  let rest = '';
+  try {
+    for (let pos = 0; pos < end; pos += CHUNK) {
+      const buf = Buffer.alloc(Math.min(CHUNK, end - pos));
+      fs.readSync(fd, buf, 0, buf.length, pos);
+      const lines = (rest + buf.toString('utf8')).split(/\r?\n/);
+      rest = lines.pop();
+      for (const line of lines) if (line.includes('passive skill')) { const e = parseLine(line); if (e && e.type === 'passive') out.push(e); }
+    }
+  } finally { fs.closeSync(fd); }
+  return out;
+}
 function startLogWatch() {
   stopLogWatch();
   const file = findLog();
@@ -193,10 +213,11 @@ function startLogWatch() {
   try {
     const { text, size } = readTail(file, 2_000_000);
     logState.pos = size;
-    const history = [];
+    // Passive points can date back weeks: scan the older part of a big log for those lines only.
+    const history = olderPassives(file, Math.max(0, size - 2_000_000));
     for (const line of text.split(/\r?\n/)) { const e = parseLine(line); if (e) history.push(e); }
     send('log:status', { ok: true, path: file });
-    send('log:history', history.filter((e, i) => e.type === 'passive' || i >= history.length - 400));
+    send('log:history', history.filter((e, i) => e.type === 'passive' || e.type === 'build' || i >= history.length - 400));
   } catch (err) { send('log:status', { ok: false, path: file, error: String(err) }); return; }
 
   logState.timer = setInterval(() => {

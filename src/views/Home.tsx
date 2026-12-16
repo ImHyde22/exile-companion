@@ -3,6 +3,7 @@ import { isTown, useLevel, useMine, useStore } from '../lib/store';
 import { PassiveList } from './Build';
 import { activeBuild, classes, findGem, loadout, findZone, nextStep, xpPenalty, meta } from '../data';
 import { GemLegend, Setup } from '../components/Setup';
+import { DataAge } from '../components/DataAge';
 import { SLOT_NAME, StatRow, slotIcon } from './Gear';
 import { GemName, ownKey } from '../components/Tooltip';
 
@@ -34,6 +35,7 @@ export function Home() {
         <div>
           <h1>{cls.name}{build ? <span className="dim" style={{ fontSize: 18 }}> · {build.name}</span> : null}</h1>
           <div className="dim sans small">{meta.patch} · data checked {meta.checked}</div>
+          <DataAge />
         </div>
         {build && <button className="btn" onClick={() => d({ type: 'set', patch: { tab: 'build' } })}>Open build guide</button>}
       </div>

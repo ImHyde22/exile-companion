@@ -1,5 +1,6 @@
 import type { SkillSetup } from '../lib/types';
 import { GemName } from './Tooltip';
+import { findGem } from '../data';
 
 /** One skill and the supports socketed into it, each with its in-game icon. */
 export function Setup({ setup, track = false, tag }: { setup: SkillSetup; track?: boolean; tag?: 'new' | 'changed' }) {
@@ -9,6 +10,7 @@ export function Setup({ setup, track = false, tag }: { setup: SkillSetup; track?
       <GemName name={setup.skill} size="lg" track={track} />
       {setup.supports.length > 0 && (
         <div className="supports">
+          {findGem(setup.skill)?.kind === 'meta' && <span className="meta-hint">socketed inside:</span>}
           {setup.supports.map((s) => <GemName key={s} name={s} size="sm" track={track} owner={setup.skill} />)}
         </div>
       )}
