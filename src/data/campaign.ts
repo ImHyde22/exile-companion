@@ -1,0 +1,125 @@
+// The 1.0 campaign: six acts, no Interludes, no Cruel. Zone names and area levels come from the game files
+// (generated/areas.json, keyed by the area id the game writes to Client.txt); bosses, rewards and notes are curated.
+import type { Act, Zone } from '../lib/types';
+import areas from './generated/areas.json';
+
+type Z = [id: string | string[], extra?: Omit<Zone, 'name' | 'areaLevel' | 'ids'> & { name?: string }];
+const A = areas as Record<string, { n: string; a: number; l: number; t: number }>;
+
+function zone([id, extra = {}]: Z): Zone {
+  const ids = Array.isArray(id) ? id : [id];
+  const info = A[ids[0]];
+  return { name: extra.name ?? info?.n ?? ids[0], areaLevel: info?.l, ids, ...extra };
+}
+
+const act = (name: string, title: string, zones: Z[]): Act => ({ name, title, zones: zones.map(zone) });
+
+export const acts: Act[] = [
+  act('Act 1', 'Town: Clearfell Encampment. Get your first skills, then your first Spirit gem from the King in the Mists.', [
+    ['G1_1', { boss: 'The Bloated Miller', note: 'Starting beach. Pick up your first gem.' }],
+    ['G1_2', { boss: 'Beira of the Rotten Pack', reward: '+10% Cold Resistance (Beira)', rkind: 'boss', how: 'Beira is an optional wolf boss in Clearfell, the first big zone. She is off the main path, so explore the whole zone. Kill her and the resistance is added straight away.' }],
+    ['G1_3', { boss: 'The Devourer', optional: true, note: 'Worth it: drops an uncut skill gem and support gem (Shadow trappers: Freezing Trap).' }],
+    ['G1_4', { boss: 'The Brambleghast' }],
+    ['G1_5', { boss: 'The Rust King', note: 'Shadow trappers: grab a Clay Trap here first. The Rust King drops the gem for Concussive Trap.' }],
+    ['G1_6', { boss: 'The Rotten Druid' }],
+    ['G1_7', { boss: 'Lachlann of Endless Lament' }],
+    ['G1_8', { boss: 'Draven, the Eternal Praetor' }],
+    ['G1_9', { boss: 'Asinia, the Praetor\'s Consort' }],
+    ['G1_10', { optional: true, note: 'Optional area (level 15).' }],
+    ['G1_11', { boss: 'The Crowbell', reward: '+2 Passive Skill Points (Book of Specialisation from the Crowbell)', rkind: 'item', how: 'Kill the Crowbell in the Hunting Grounds. It drops a Book of Specialisation. Pick it up and right-click it in your inventory to learn the points.' }],
+    ['G1_12', { boss: 'The King in the Mists', reward: '+30 Spirit: your first Spirit gem (Herald of Ice)', rkind: 'boss', how: 'Freythorn is a side zone. Find the ritual altars in it and activate them; that summons the King in the Mists. Kill him for +30 Spirit, the resource that powers Heralds and other permanent buffs.' }],
+    ['G1_13_1', { reward: '+2 Passive Skill Points (give Una\'s Lute to Una)', rkind: 'item', how: 'Una\'s Lute lies somewhere in the Ogham Farmlands (a glowing quest item). Pick it up, go back to town and talk to Una.' }],
+    ['G1_13_2', { boss: 'The Executioner' }],
+    ['G1_14'],
+    ['G1_15', { boss: 'Candlemass, then Count Geonor (act boss)', reward: '+20 maximum Life (Candlemass)', rkind: 'boss', how: 'Candlemass is a boss inside the Ogham Manor, on the way to the act boss. Kill it and the life is added straight away.', note: 'Count Geonor freezes you: bring a Thawing Charm.' }],
+  ]),
+  act('Act 2', 'Town: The Ardura Caravan. First Ascendancy at the Trial of the Sekhemas.', [
+    ['G2_1'],
+    ['G2_10_1'],
+    ['G2_10_2'],
+    ['G2_2', { boss: 'Balbala, the Traitor' }],
+    ['G2_3', { boss: 'Jamanra, the Risen King' }],
+    ['G2_4_1', { boss: 'Kabala, Constrictor Queen', reward: '+2 Passive Skill Points (Kabala)', rkind: 'item', how: 'Kill Kabala, the snake queen in Keth. Pick up the quest item she drops and bring it back to the caravan. Talk to whoever has a marker over their head.' }],
+    ['G2_4_2'],
+    ['G2_4_3', { boss: 'Azarian, the Forsaken Son' }],
+    ['G2_5_1'],
+    ['G2_5_2', { boss: 'Ekbab, Ancient Steed' }],
+    ['G2_6', { reward: 'Choice: +30% charm charges or +30% charm duration (relics at the altar)', rkind: 'choice', how: 'In the Valley of the Titans, collect the relics in the zone and place them at the big altar. You then pick one bonus. Either is fine; charm charges is the safer pick.' }],
+    ['G2_7', { boss: 'Zalmarath, the Colossus' }],
+    ['G2_13', { name: 'Trial of the Sekhemas', note: 'ASCENDANCY TRIAL: complete it for your first 2 ascendancy points. Do it as soon as you can.', reward: 'First Ascendancy (2 points)', rkind: 'trial', how: 'Your subclass. You need a Djinn Barya (a quest item from the act story) to enter. Clear the trial rooms and beat its boss, then choose your Ascendancy at the altar. The Build Guide tells you which one and which node to take first.' }],
+    ['G2_8', { reward: '+2 Passive Skill Points (give the Final Letter to Shambrin)', rkind: 'item', how: 'Find the Final Letter (a quest item) in Deshar, then bring it to Shambrin in the caravan.' }],
+    ['G2_9_1'],
+    ['G2_9_2', { boss: 'Tor Gul, the Defiler', reward: '+10% Lightning Resistance (Sisters of Garukhan shrine)', rkind: 'boss', how: 'In the Spires of Deshar, kill Tor Gul, then click the Sisters of Garukhan shrine in that zone for the resistance.' }],
+    ['G2_11'],
+    ['G2_12', { boss: 'Jamanra, the Abomination (act boss)' }],
+  ]),
+  act('Act 3', 'Town: Ziggurat Encampment. Second Spirit gem from the Bog Witch; Trial of Chaos.', [
+    ['G3_1'],
+    ['G3_3', { boss: 'Mighty Silverfist', reward: '+2 Passive Skill Points (Silverfist)', rkind: 'boss', how: 'Kill Mighty Silverfist, the big ape in the Jungle Ruins. Pick up anything he drops and hand it in at town if an NPC asks for it.' }],
+    ['G3_4', { reward: 'Choice: +25% stun threshold, +30% elemental ailment threshold, or +25% mana regen (give the Venom Vial to Servi)', rkind: 'choice', how: 'Find the Venom Vial in the Venom Crypts and give it to Servi in town. You then pick one. For Shadow and Monk, stun threshold or elemental ailment threshold (less freezing) are the safe picks.' }],
+    ['G3_2_1'],
+    ['G3_5', { boss: 'Xyclucian, the Chimera' }],
+    ['G3_6_1', { boss: 'Blackjaw, the Remnant', reward: '+10% Fire Resistance (Blackjaw)', rkind: 'boss', how: 'Kill Blackjaw inside Jiquani\'s Machinarium. The resistance is added straight away.' }],
+    ['G3_6_2', { boss: 'Zicoatl, Warden of the Core' }],
+    [['G3_10', 'G3_10_Airlock'], { name: 'Trial of Chaos', note: 'ASCENDANCY TRIAL: second ascendancy (or first, if you skipped the Sekhemas).', reward: 'Ascendancy points', rkind: 'trial', how: 'A second ascendancy trial: survive the rooms with their curses, then beat the boss. You get 2 more ascendancy points. If you skipped the Sekhemas, this one gives your first Ascendancy instead.' }],
+    ['G3_2_2'],
+    ['G3_7', { boss: 'Ignagduk, the Bog Witch', reward: '+30 Spirit: second Spirit gem (Herald of Thunder / Scrap Collector)', rkind: 'boss', how: 'Kill Ignagduk, the Bog Witch, in the Azak Bog. You get +30 Spirit, enough for a second permanent buff.' }],
+    ['G3_8'],
+    ['G3_9', { boss: 'Mektul, the Forgemaster' }],
+    ['G3_11', { boss: 'The Queen of Filth' }],
+    ['G3_12', { boss: 'Ketzuli, High Priest of the Sun' }],
+    ['G3_14', { boss: 'Viper Napuatzi' }],
+    ['G3_15'],
+    ['G3_16', { reward: '+2 Passive Skill Points (Sacrificial Heart at the altar)', rkind: 'item', how: 'In Aggorat, pick up the Sacrificial Heart (a quest item) and place it on the sacrificial altar in the same zone.' }],
+    ['G3_17', { boss: 'Doryani, Royal Thaumaturge (act boss)' }],
+  ]),
+  act('Act 4', 'Town: Kingsmarch. Island hopping; now includes the old Interlude zones.', [
+    [['G4_1_1'], { boss: 'The Blind Beast' }],
+    [['G4_1_2'], { boss: 'Krutog, Lord of Kin' }],
+    ['G4_2_1', { boss: 'Captain Hartlin' }],
+    ['G4_2_2', { boss: 'Omniphobia, Fear Manifest', reward: '+2 Passive Skill Points (Omniphobia)', rkind: 'boss', how: 'Kill Omniphobia at Journey\'s End. Pick up and hand in anything it drops.' }],
+    ['G4_3_1', { boss: 'The Great White One', reward: 'Defence choice (Shark Fin to Kaimana)', rkind: 'choice', how: 'Kill the Great White One on Whakapanu Island. It drops a Shark Fin; give it to Kaimana and pick one defensive bonus.' }],
+    ['G4_3_2', { boss: 'Diamora, the Song of Death' }],
+    ['G4_4_1', { reward: '+5% maximum Mana (Silent Hall)', rkind: 'item', how: 'Part of the Halls of the Dead on the Eye of Hinekora. Clear the Silent Hall and claim the reward at its end.' }],
+    ['G4_4_2', { reward: 'Three tests: each +5 to an attribute or +5% to a resistance', rkind: 'choice', how: 'Three small tests inside the Halls of the Dead. After each one you choose a bonus. A resistance is usually the better pick unless you are short on an attribute for a gem.' }],
+    ['G4_4_3', { boss: 'Yama the White, then Hinekora', reward: '+2 Passive Skill Points (Trial of the Ancestors)', rkind: 'boss', how: 'Beat Yama the White and then Hinekora in the Trial of the Ancestors to finish the Halls of the Dead.' }],
+    ['G4_5_1', { boss: 'The Prisoner', reward: 'Choice: +30% flask life or mana recovery (Goddess of Justice)', rkind: 'choice', how: 'Kill the Prisoner in the Abandoned Prison, then speak to the Goddess of Justice statue and pick one. Life recovery is the safe pick.' }],
+    ['G4_5_2'],
+    ['G4_7', { boss: 'Scourge of the Skies' }],
+    [['G4_8a', 'G4_8b'], { boss: 'Torvian, Hand of the Saviour' }],
+    ['G4_10', { boss: 'Benedictus, First Herald of Utopia' }],
+    ['G4_9_'],
+    [['G4_11_1a', 'G4_11_1b']],
+    ['G4_11_2', { boss: 'Tavakai, the Chieftain (act boss)' }],
+    ['G4_13'],
+    ['G4_14'],
+  ]),
+  act('Act 5', 'Town: The Hideaway. New in 1.0. Last big Spirit boost in the Blighted Crypt.', [
+    ['G5_1', { boss: 'Odyg, the Watch Sergeant' }],
+    ['G5_2', { boss: 'Ursea, Matron of the Slumborn' }],
+    ['G5_3_1', { boss: 'The Vermin Lord', reward: '+5% maximum Life (Mysterious Vial)', rkind: 'item', how: 'Kill the Vermin Lord in the Cisterns. It drops a Mysterious Vial; use it or hand it in at town.' }],
+    ['G5_5', { boss: 'The Profane Colossus' }],
+    ['G5_6', { boss: 'Thrax, Cyclops of Trarthus', reward: '+2 Passive Skill Points (Thrax)', rkind: 'boss', how: 'Kill Thrax, the cyclops in the Grand Arena.' }],
+    ['G5_7', { boss: 'Phanos, Last Disciple of Auria' }],
+    ['G5_8_1', { boss: 'Caelus, Blighted Knight' }],
+    ['G5_9', { boss: 'Anatolia, the Dawn Artist' }],
+    ['G5_10', { boss: 'The Gemling Commander' }],
+    ['G5_8_2', { boss: 'Heart of the Blight', optional: true, reward: '+40 Spirit (Gemcrust Skull): DON\'T skip it', rkind: 'item', how: 'The Blighted Crypt is optional, so it is easy to miss. Kill the Heart of the Blight; it drops the Gemcrust Skull. Use it for +40 Spirit, the biggest Spirit boost in the campaign.' }],
+    ['G5_11', { boss: 'Siro, the Tortured Beast' }],
+    ['G5_12', { boss: 'Black Strider' }],
+    ['G5_4', { boss: 'Armando, the Showman', optional: true, reward: '+2 Passive Skill Points (Armando)', rkind: 'boss', how: 'The Den of Pleasure is optional. Kill Armando, the Showman, inside it.' }],
+    ['G5_13', { boss: 'Paulius, Protector of the Nine' }],
+    ['G5_14', { boss: 'Nero, Pontifex of Utopia' }],
+    ['G5_15', { boss: 'Magnus, Gavel of the Saviour' }],
+    ['G5_16', { boss: 'Lumerius, the Saviour (act boss)' }],
+  ]),
+  act('Act 6', 'Town: All That Remains. The finale; maps (the Atlas) come next.', [
+    ['G6_1'],
+    ['G6_2', { boss: 'Asala, the Divine Sekhema' }],
+    ['G6_3', { boss: 'Doryani, the Prodigium' }],
+    ['G6_4', { boss: 'Tavakai, the Ngakuramakoi' }],
+    ['G6_5', { boss: 'Oriana, the Fractured', reward: '+2 Passive Skill Points (Oriana)', rkind: 'boss', how: 'Kill Oriana in Oriana\'s Dream, on the main path of Act 6.' }],
+    ['G6_6_1'],
+    ['G6_6_2', { boss: 'The Beast (end of the campaign)', note: 'After this: maps. Doryani in the Ziggurat Refuge gives +2 more passive points (unconfirmed).' }],
+  ]),
+];
